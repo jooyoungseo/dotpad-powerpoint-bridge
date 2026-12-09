@@ -1,0 +1,72 @@
+PowerPoint 16.0 build 20430; started by explorer: False; open presentations before: 0
+Saved before reading: -1
+-- slide 1 id=256 hidden=False notes=1 clicks(model)=0 warnings=
+   shape id=2 'Title 1' kind=Text ph=CenterTitle z=1 visible=True decorative=False alt='' paras=[1:L1:None:DotPad 브리지 테스트] children=0 table=-
+   shape id=3 'Subtitle 2' kind=Text ph=Subtitle z=2 visible=True decorative=False alt='' paras=[1:L1:None:PowerPoint 발표 연동] children=0 table=-
+-- slide 2 id=257 hidden=False notes=1 clicks(model)=3 warnings=
+   shape id=2 'Title 1' kind=Text ph=Title z=1 visible=True decorative=False alt='' paras=[1:L1:None:목록과 단계 표시] children=0 table=-
+   shape id=3 'Text Placeholder 2' kind=Text ph=Body z=2 visible=True decorative=False alt='' paras=[1:L1:Unnumbered:첫째 항목 | 2:L1:Unnumbered:둘째 항목 | 3:L2:Unnumbered:세부 항목 | 4:L1:Unnumbered:셋째 항목] children=0 table=-
+   main effect shape=3 paragraph=1 trigger=OnPageClick change=Show after=None rewind=False
+   main effect shape=3 paragraph=2 trigger=OnPageClick change=Show after=None rewind=False
+   main effect shape=3 paragraph=3 trigger=WithPrevious change=Show after=None rewind=False
+   main effect shape=3 paragraph=4 trigger=OnPageClick change=Show after=None rewind=False
+-- slide 3 id=258 hidden=False notes=0 clicks(model)=0 warnings=
+   shape id=2 'Title 1' kind=Text ph=Title z=1 visible=True decorative=False alt='' paras=[1:L1:None:두 열 배치] children=0 table=-
+   shape id=3 'Text Placeholder 2' kind=Text ph=Body z=2 visible=True decorative=False alt='' paras=[1:L1:Unnumbered:왼쪽 열 첫 줄 | 2:L1:Unnumbered:왼쪽 열 둘째 줄] children=0 table=-
+   shape id=4 'Text Placeholder 3' kind=Text ph=Body z=3 visible=True decorative=False alt='' paras=[1:L1:Unnumbered:오른쪽 열 첫 줄] children=0 table=-
+   shape id=5 'TextBox 4' kind=Text ph=None z=4 visible=True decorative=False alt='' paras=[1:L1:None:중간 설명] children=0 table=-
+   shape id=6 'TextBox 5' kind=Text ph=None z=5 visible=True decorative=False alt='' paras=[1:L1:None:아래 각주] children=0 table=-
+-- slide 4 id=259 hidden=False notes=1 clicks(model)=0 warnings=
+   shape id=2 'Title 1' kind=Text ph=Title z=1 visible=True decorative=False alt='' paras=[1:L1:None:그룹, 표, 그림] children=0 table=-
+   shape id=5 'Group 4' kind=Group ph=None z=2 visible=True decorative=False alt='' paras=[] children=2 table=-
+   shape id=6 'Table 5' kind=Table ph=None z=5 visible=True decorative=False alt='' paras=[] children=0 table=이름,점수/김,90
+   shape id=8 'Picture 7' kind=Picture ph=None z=6 visible=True decorative=False alt='막대 그래프: 세 개의 막대' paras=[] children=0 table=-
+   shape id=10 'Picture 9' kind=Picture ph=None z=7 visible=True decorative=True alt='' paras=[] children=0 table=-
+-- slide 5 id=260 hidden=True notes=0 clicks(model)=0 warnings=
+   shape id=2 'Title 1' kind=Text ph=Title z=1 visible=True decorative=False alt='' paras=[1:L1:None:숨긴 슬라이드] children=0 table=-
+   shape id=3 'Text Placeholder 2' kind=Text ph=Body z=2 visible=True decorative=False alt='' paras=[1:L1:Unnumbered:쇼에서 건너뜀] children=0 table=-
+-- slide 6 id=261 hidden=False notes=1 clicks(model)=2 warnings=
+   shape id=2 'Title 1' kind=Text ph=Title z=1 visible=True decorative=False alt='' paras=[1:L1:None:여러 효과] children=0 table=-
+   shape id=3 'TextBox 2' kind=Text ph=None z=2 visible=True decorative=False alt='' paras=[1:L1:None:자동 표시] children=0 table=-
+   shape id=4 'TextBox 3' kind=Text ph=None z=3 visible=True decorative=False alt='' paras=[1:L1:None:클릭하면 사라짐] children=0 table=-
+   shape id=5 'TextBox 4' kind=Text ph=None z=4 visible=True decorative=False alt='' paras=[1:L1:None:강조 효과] children=0 table=-
+   shape id=6 'TextBox 5' kind=Text ph=None z=5 visible=True decorative=False alt='' paras=[1:L1:None:트리거로 표시] children=0 table=-
+   main effect shape=3 paragraph=0 trigger=WithPrevious change=Show after=None rewind=False
+   main effect shape=4 paragraph=0 trigger=OnPageClick change=Hide after=None rewind=False
+   main effect shape=5 paragraph=0 trigger=OnPageClick change=None after=None rewind=False
+   interactive effect shape=6 paragraph=0 change=Show
+-- slide 7 id=262 hidden=False notes=0 clicks(model)=0 warnings=
+   shape id=2 'Title 1' kind=Text ph=CenterTitle z=1 visible=True decorative=False alt='' paras=[1:L1:None:끝] children=0 table=-
+   shape id=3 'Subtitle 2' kind=Text ph=Subtitle z=2 visible=True decorative=False alt='' paras=[1:L1:None:질문] children=0 table=-
+Saved after reading every slide (must stay True): -1
+Window show: IsFullScreen=0 fullscreen=(False, IsFullScreenProperty) screenClassWindows=0 presenterView=-1
+step 0: slideId=256 index=1 click=0/0 pos=1 state=1 named=0 | slide2 body Visible=-1 | events=WindowActivate,PresentationOpen,PresentationOpen,SlideSelectionChanged,WindowSelectionChange,ContentChanged,SlideShowBegin,SlideShowNextSlide
+step 1: slideId=257 index=2 click=0/3 pos=2 state=1 named=0 | slide2 body Visible=-1 | events=SlideShowNextSlide,SlideShowNextClick
+step 2: slideId=257 index=2 click=1/3 pos=2 state=1 named=0 | slide2 body Visible=-1 | events=SlideShowOnNext,SlideShowNextBuild,SlideShowNextClick
+step 3: slideId=257 index=2 click=2/3 pos=2 state=1 named=0 | slide2 body Visible=-1 | events=SlideShowOnNext,SlideShowNextBuild,SlideShowNextClick
+step 4: slideId=257 index=2 click=3/3 pos=2 state=1 named=0 | slide2 body Visible=-1 | events=SlideShowOnNext,SlideShowNextBuild
+step 5: slideId=258 index=3 click=0/0 pos=3 state=1 named=0 | slide2 body Visible=-1 | events=SlideShowNextSlide
+step 6: slideId=259 index=4 click=0/0 pos=4 state=1 named=0 | slide2 body Visible=-1 | events=SlideShowNextSlide
+step 7: slideId=261 index=6 click=0/2 pos=6 state=1 named=0 | slide2 body Visible=-1 | events=SlideShowNextSlide,SlideShowNextClick,SlideShowOnNext,SlideShowNextBuild,SlideShowNextClick
+step 8: slideId=261 index=6 click=1/2 pos=6 state=1 named=0 | slide2 body Visible=-1 | events=SlideShowOnNext,SlideShowNextBuild,SlideShowNextClick
+step 9: slideId=261 index=6 click=2/2 pos=6 state=1 named=0 | slide2 body Visible=-1 | events=SlideShowOnNext
+step 10: slideId=261 index=6 click=2/2 pos=6 state=1 named=0 | slide2 body Visible=-1 | events=SlideShowNextBuild
+step 11: slideId=262 index=7 click=0/0 pos=7 state=1 named=0 | slide2 body Visible=-1 | events=SlideShowNextSlide
+step 12: state=Done
+after-loop events=
+back 0: slideId=262 click=0/0 pos=7 state=1 events=SlideShowNextSlide
+back 1: slideId=261 click=2/2 pos=6 state=1 events=SlideShowNextSlide
+back 2: slideId=261 click=1/2 pos=6 state=1 events=SlideShowOnPrevious
+back 3: slideId=261 click=0/2 pos=6 state=1 events=SlideShowOnPrevious
+back 4: slideId=261 click=-1/2 pos=6 state=1 events=SlideShowOnPrevious
+back 5: slideId=259 click=0/0 pos=4 state=1 events=SlideShowNextSlide
+back 6: slideId=258 click=0/0 pos=3 state=1 events=SlideShowNextSlide
+back 7: slideId=257 click=3/3 pos=2 state=1 events=SlideShowNextSlide
+goto hidden 5: slideId=260 index=5 pos=5 events=SlideShowNextSlide
+next after hidden: index=6 pos=6
+after exit events=SlideShowNextSlide,SlideShowNextClick,SlideShowOnNext,SlideShowNextBuild,SlideShowNextClick,SlideShowEnd,ContentChanged,WindowActivate,SlideSelectionChanged,WindowSelectionChange
+custom 0: index=1 pos=1 named=-1 name=짧은 쇼
+custom 1: index=3 pos=2 named=-1 name=짧은 쇼
+custom 2: index=7 pos=3 named=-1 name=짧은 쇼
+Fullscreen show: IsFullScreen=-1 fullscreen=(True, WindowSearch) screenClassWindows=1 SlideShowWindows=1
+open presentations after: 0
