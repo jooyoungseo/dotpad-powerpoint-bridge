@@ -1,0 +1,8 @@
+{
+  "measuredAt": "2026-11-23T07:21:38.2749007-06:00",
+  "stateChangeToOutputRequest": "samples 5, last 16 ms, min 16 ms, mean 69 ms, max 187 ms",
+  "dotpadKeyToPowerPointCommand": "samples 4, last 16 ms, min 0 ms, mean 8 ms, max 16 ms",
+  "outputRequestToSdkReturn": "samples 5, last 0 ms, min 0 ms, mean 0 ms, max 0 ms",
+  "outputRequestToCompletionCallback": "samples 5, last 0 ms, min 0 ms, mean 0 ms, max 0 ms (mock device completes immediately; not a hardware measurement)",
+  "frames": 5
+}
