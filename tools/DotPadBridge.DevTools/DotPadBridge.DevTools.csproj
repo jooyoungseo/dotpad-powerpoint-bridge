@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Developer diagnostics: SDK probe, translator comparison, PowerPoint type
+       library dump, test-deck generator, latency measurement. Not shipped in
+       the user ZIP except as an optional diagnostics tool. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <AssemblyName>DotPadBridge.DevTools</AssemblyName>
+  </PropertyGroup>
+  <PropertyGroup>
+    <UseWPF>true</UseWPF>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\DotPadBridge.Windows\DotPadBridge.Windows.csproj" />
+    <Compile Include="..\..\tests\DotPadBridge.Windows.Tests\PowerPoint\TestDeckBuilder.cs" Link="Shared\TestDeckBuilder.cs" />
+    <Using Include="System.IO" />
+  </ItemGroup>
+</Project>
