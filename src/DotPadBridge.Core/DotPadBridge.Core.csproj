@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Platform-neutral logic: layout, braille cells, key chords, timer, reading
+       order, animation visibility, output scheduling. No PowerPoint, no device. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>DotPadBridge.Core</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="DotPadBridge.Core.Tests" />
+  </ItemGroup>
+</Project>
