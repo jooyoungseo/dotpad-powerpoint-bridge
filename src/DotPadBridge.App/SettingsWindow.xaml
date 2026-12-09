@@ -1,0 +1,151 @@
+<Window x:Class="DotPadBridge.App.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="DotPad PowerPoint Bridge"
+        Width="780" Height="860" MinWidth="460" MinHeight="420"
+        WindowStartupLocation="CenterScreen"
+        ShowInTaskbar="True"
+        UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Display">
+    <!-- No hard-coded colours: system colours and the default theme follow High Contrast.
+         No text here either: every label, name and help text is set by ApplyLanguage() in the
+         code-behind from the English/Korean tables (DotPadBridge.Core.Localization). The x:Name
+         of a control is its UI Automation id and does not change with the language. -->
+    <Window.Resources>
+        <Style TargetType="GroupBox">
+            <Setter Property="Margin" Value="0,0,0,12" />
+            <Setter Property="Padding" Value="8" />
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="Margin" Value="0,4,8,4" />
+            <Setter Property="Padding" Value="10,4" />
+            <Setter Property="MinHeight" Value="28" />
+        </Style>
+        <Style x:Key="Status" TargetType="TextBox">
+            <Setter Property="IsReadOnly" Value="True" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="IsTabStop" Value="True" />
+            <Setter Property="Margin" Value="0,4,0,4" />
+            <Setter Property="Padding" Value="4" />
+            <Setter Property="MinHeight" Value="44" />
+        </Style>
+        <Style x:Key="Help" TargetType="TextBlock">
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="Margin" Value="0,2,0,6" />
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Notices: an assertive live region, raised only for important changes. No explicit
+             Name: screen readers announce a live region's Name, which must be the message. -->
+        <TextBlock x:Name="NoticeText" Grid.Row="0" Margin="12,12,12,4" TextWrapping="Wrap"
+                   AutomationProperties.AutomationId="Notice"
+                   AutomationProperties.LiveSetting="Assertive" />
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+            <StackPanel Margin="12,4,12,12">
+
+                <GroupBox x:Name="TargetGroup">
+                    <StackPanel>
+                        <Label x:Name="TargetLabel" Target="{Binding ElementName=TargetList}" Padding="0,0,0,2" />
+                        <ListBox x:Name="TargetList" MinHeight="60" MaxHeight="160" />
+                        <WrapPanel>
+                            <Button x:Name="FollowButton" Click="OnFollow" />
+                            <Button x:Name="RefreshButton" Click="OnRefresh" />
+                        </WrapPanel>
+                        <TextBox x:Name="PresentationStatus" Style="{StaticResource Status}" />
+                    </StackPanel>
+                </GroupBox>
+
+                <GroupBox x:Name="ConnectionGroup">
+                    <StackPanel>
+                        <TextBlock x:Name="ConnectionHelp" Style="{StaticResource Help}" />
+                        <StackPanel Orientation="Horizontal" Margin="0,2,0,2">
+                            <RadioButton x:Name="BluetoothRadio" GroupName="Kind" IsChecked="True" Margin="0,0,16,0" />
+                            <RadioButton x:Name="UsbRadio" GroupName="Kind" />
+                        </StackPanel>
+                        <WrapPanel>
+                            <Button x:Name="ScanButton" Click="OnScan" />
+                            <Button x:Name="StopScanButton" Click="OnStopScan" />
+                        </WrapPanel>
+                        <Label x:Name="DeviceLabel" Target="{Binding ElementName=DeviceList}" Padding="0,4,0,2" />
+                        <ListBox x:Name="DeviceList" MinHeight="48" MaxHeight="140" />
+                        <WrapPanel>
+                            <Button x:Name="ConnectButton" Click="OnConnect" />
+                            <Button x:Name="DisconnectButton" Click="OnDisconnect" />
+                        </WrapPanel>
+                        <TextBox x:Name="ConnectionStatus" Style="{StaticResource Status}" />
+                    </StackPanel>
+                </GroupBox>
+
+                <GroupBox x:Name="BrailleGroup">
+                    <StackPanel>
+                        <Label x:Name="TableLabel" Target="{Binding ElementName=TableCombo}" Padding="0,0,0,2" />
+                        <ComboBox x:Name="TableCombo" HorizontalAlignment="Left" MinWidth="320" />
+                        <Label x:Name="KoreanEngineLabel" Target="{Binding ElementName=KoreanEngineCombo}" Padding="0,6,0,2" />
+                        <ComboBox x:Name="KoreanEngineCombo" HorizontalAlignment="Left" MinWidth="320" />
+                        <TextBlock x:Name="TableHelp" Style="{StaticResource Help}" />
+                    </StackPanel>
+                </GroupBox>
+
+                <GroupBox x:Name="TimerGroup">
+                    <StackPanel>
+                        <Label x:Name="DurationLabel" Target="{Binding ElementName=DurationBox}" Padding="0,0,0,2" />
+                        <TextBox x:Name="DurationBox" HorizontalAlignment="Left" MinWidth="120" MaxLength="5"
+                                 TextChanged="OnDurationChanged" LostFocus="OnDurationLostFocus" KeyDown="OnDurationKeyDown" />
+                        <TextBlock x:Name="ScheduleText" Style="{StaticResource Help}" />
+                        <TextBox x:Name="TimerStatus" Style="{StaticResource Status}" />
+                        <WrapPanel>
+                            <Button x:Name="TimerToggleButton" Click="OnTimerToggle" />
+                            <Button x:Name="TimerResetButton" Click="OnTimerReset" />
+                        </WrapPanel>
+                    </StackPanel>
+                </GroupBox>
+
+                <GroupBox x:Name="OutputGroup">
+                    <StackPanel>
+                        <TextBox x:Name="OutputStatus" Style="{StaticResource Status}" />
+                        <WrapPanel>
+                            <Button x:Name="NotesButton" Click="OnToggleNotes" />
+                        </WrapPanel>
+                    </StackPanel>
+                </GroupBox>
+
+                <GroupBox x:Name="AdvancedGroup">
+                    <StackPanel>
+                        <Label x:Name="ReadingOrderLabel" Target="{Binding ElementName=ReadingOrderCombo}" Padding="0,0,0,2" />
+                        <ComboBox x:Name="ReadingOrderCombo" HorizontalAlignment="Left" MinWidth="320" />
+                        <CheckBox x:Name="ColumnsCheck" Margin="0,6,0,0" />
+                        <!-- The label is written in both languages so that it can be found from either. -->
+                        <Label x:Name="LanguageLabel" Target="{Binding ElementName=LanguageCombo}" Padding="0,8,0,2" />
+                        <ComboBox x:Name="LanguageCombo" HorizontalAlignment="Left" MinWidth="320" />
+                        <TextBlock x:Name="LanguageHelp" Style="{StaticResource Help}" />
+                        <CheckBox x:Name="HotkeyCheck" Margin="0,6,0,0" />
+                        <TextBlock x:Name="HotkeyText" Style="{StaticResource Help}" />
+                        <CheckBox x:Name="AudioCheck" Margin="0,2,0,0" />
+                        <CheckBox x:Name="ContentLogCheck" Margin="0,6,0,0" />
+                        <WrapPanel>
+                            <Button x:Name="LogFolderButton" Click="OnOpenLogs" />
+                        </WrapPanel>
+                    </StackPanel>
+                </GroupBox>
+
+                <GroupBox x:Name="KeysGroup">
+                    <TextBox x:Name="KeyHelp" Style="{StaticResource Status}" />
+                </GroupBox>
+            </StackPanel>
+        </ScrollViewer>
+
+        <WrapPanel Grid.Row="2" HorizontalAlignment="Right" Margin="12,4,12,12">
+            <Button x:Name="SaveButton" Click="OnSave" />
+            <Button x:Name="CancelButton" IsCancel="True" Click="OnCancel" />
+            <Button x:Name="ExitButton" Click="OnExit" />
+        </WrapPanel>
+    </Grid>
+</Window>
