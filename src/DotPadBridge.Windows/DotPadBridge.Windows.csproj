@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Windows integrations: DotPad SDK P/Invoke, liblouis, PowerPoint COM
+       (late bound, no interop assembly), audio cues, Win32 helpers. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>DotPadBridge.Windows</RootNamespace>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- WPF Dispatcher (STA message loops) and System.Media.SoundPlayer. -->
+    <UseWPF>true</UseWPF>
+    <DotPadSdkVersion>3.0.2</DotPadSdkVersion>
+    <DotPadSdkDir>$(MSBuildThisFileDirectory)..\..\third_party\DotPadSDK\$(DotPadSdkVersion)\x64\</DotPadSdkDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DotPadBridge.Core\DotPadBridge.Core.csproj" />
+    <InternalsVisibleTo Include="DotPadBridge.Windows.Tests" />
+    <InternalsVisibleTo Include="DotPadBridge.DevTools" />
+    <!-- UseWPF removes System.IO from implicit usings (WPF has its own Path type). -->
+    <Using Include="System.IO" />
+  </ItemGroup>
+
+  <!-- Unmodified SDK files flow to every referencing executable (app, tests,
+       dev tools) and to publish output. ipadic (Japanese only) is not shipped. -->
+  <ItemGroup Condition="Exists('$(DotPadSdkDir)DotPadSDK-$(DotPadSdkVersion).dll')">
+    <None Include="$(DotPadSdkDir)DotPadSDK-$(DotPadSdkVersion).dll;$(DotPadSdkDir)TTBEngine.dll;$(DotPadSdkDir)MeCab.dll;$(DotPadSdkDir)liblouis.dll;$(DotPadSdkDir)mecabrc"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Visible="false" />
+    <None Include="$(DotPadSdkDir)tables\**\*" Link="tables\%(RecursiveDir)%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+  <Target Name="WarnMissingDotPadSdk" BeforeTargets="Build" Condition="!Exists('$(DotPadSdkDir)DotPadSDK-$(DotPadSdkVersion).dll')">
+    <Warning Text="DotPad SDK $(DotPadSdkVersion) not found in $(DotPadSdkDir). Run tools\fetch-sdk.ps1 first; device and SDK-translation features will be unavailable." />
+  </Target>
+</Project>

@@ -1,0 +1,73 @@
+PASS  settings window appears at start-up (step 2 of the flow: choose a presentation)
+-- interface language: English (window title 'DotPad PowerPoint Bridge Settings'; language setting item 0: 0 = follow Windows, 1 = Korean, 2 = English)
+PASS  the window title is the title of its language
+-- 29 keyboard-focusable elements (tree order):
+   MenuBar    id='SystemMenuBar' name='System Menu Bar' enabled=True
+   MenuItem   id='Item 1' name='System' key='Alt + Space' enabled=True
+   List       id='TargetList' name='Presentations open in PowerPoint' key='P' enabled=True help=yes
+   Button     id='FollowButton' name='Follow selected presentation' key='F' enabled=True help=yes
+   Button     id='RefreshButton' name='Refresh list' key='R' enabled=True
+   Edit       id='PresentationStatus' name='Presentation status' enabled=True
+   RadioButton id='BluetoothRadio' name='Bluetooth' key='B' enabled=True
+   RadioButton id='UsbRadio' name='USB' key='U' enabled=True
+   Button     id='ScanButton' name='Search' key='E' enabled=True
+   List       id='DeviceList' name='Devices found' key='D' enabled=True
+   Edit       id='ConnectionStatus' name='Connection status' enabled=True
+   ComboBox   id='TableCombo' name='Braille table' key='T' enabled=True
+   ComboBox   id='KoreanEngineCombo' name='Korean translation engine' key='K' enabled=True
+   Edit       id='DurationBox' name='Presentation time, hh:mm (hours:minutes)' key='M' enabled=True help=yes
+   Edit       id='TimerStatus' name='Timer status' enabled=True
+   Button     id='TimerToggleButton' name='Timer start, pause, resume (G)' key='G' enabled=True help=yes
+   Button     id='TimerResetButton' name='Reset timer (Z)' key='Z' enabled=True
+   Edit       id='OutputStatus' name='Current output status' enabled=True
+   ComboBox   id='ReadingOrderCombo' name='Reading order' key='I' enabled=True
+   CheckBox   id='ColumnsCheck' name='Show detected columns side by side' key='L' enabled=True help=yes
+   ComboBox   id='LanguageCombo' name='Language / 언어' key='Y' enabled=True help=yes
+   CheckBox   id='HotkeyCheck' name='Hotkey Ctrl+, opens these settings while PowerPoint is active' key='H' enabled=True
+   CheckBox   id='AudioCheck' name='Audio cues when the timer starts and pauses' key='A' enabled=True
+   CheckBox   id='ContentLogCheck' name='Write slide content to the log (for troubleshooting)' key='W' enabled=True help=yes
+   Button     id='LogFolderButton' name='Open log folder (J)' key='J' enabled=True
+   Edit       id='KeyHelp' name='DotPad keys' enabled=True
+   Button     id='SaveButton' name='Save and close' key='V' enabled=True help=yes
+   Button     id='CancelButton' name='Cancel' key='' enabled=True help=yes
+   Button     id='ExitButton' name='Quit program' key='Q' enabled=True help=yes
+PASS  every focusable control has an accessible name
+-- groups: 1. Presentation | 2. DotPad connection | 3. Braille translation | 4. Presentation timer | 5. Current output | 6. Reading order and advanced settings | 7. DotPad keys
+PASS  seven named sections are exposed as groups
+INFO  LiveSetting not readable through the managed UIA client (ArgumentException); set as Assertive in SettingsWindow.xaml
+PASS  notice region exists
+PASS  duration box carries its label's text as its name ('Presentation time, hh:mm (hours:minutes)')
+PASS  language setting is present and named in both languages ('Language / 언어')
+-- access keys (English): AudioCheck=A, BluetoothRadio=B, CancelButton=, ColumnsCheck=L, ConnectButton=C, ContentLogCheck=W, DeviceList=D, DisconnectButton=X, DurationBox=M, ExitButton=Q, FollowButton=F, HotkeyCheck=H, Item 1=Alt + Space, KoreanEngineCombo=K, LanguageCombo=Y, LogFolderButton=J, NotesButton=N, ReadingOrderCombo=I, RefreshButton=R, SaveButton=V, ScanButton=E, StopScanButton=O, TableCombo=T, TargetList=P, TimerResetButton=Z, TimerToggleButton=G, UsbRadio=U
+-- Tab order from the presentation list: List:TargetList:Presentations open in PowerPoint → Button:FollowButton:Follow selected presentation → Button:RefreshButton:Refresh list → Edit:PresentationStatus:Presentation status → RadioButton:BluetoothRadio:Bluetooth → RadioButton:UsbRadio:USB → Button:ScanButton:Search → Edit:ConnectionStatus:Connection status → ComboBox:TableCombo:Braille table → ComboBox:KoreanEngineCombo:Korean translation engine → Edit:DurationBox:Presentation time, hh:mm (hours:minutes) → Edit:TimerStatus:Timer status → Button:TimerToggleButton:Timer start, pause, resume (G) → Button:TimerResetButton:Reset timer (Z) → Edit:OutputStatus:Current output status → ComboBox:ReadingOrderCombo:Reading order → CheckBox:ColumnsCheck:Show detected columns side by side → ComboBox:LanguageCombo:Language / 언어 → CheckBox:HotkeyCheck:Hotkey Ctrl+, opens these settings while PowerPoint is active → CheckBox:AudioCheck:Audio cues when the timer starts and pauses → CheckBox:ContentLogCheck:Write slide content to the log (for troubleshooting) → Button:LogFolderButton:Open log folder (J) → Edit:KeyHelp:DotPad keys → Button:SaveButton:Save and close → Button:CancelButton:Cancel → Button:ExitButton:Quit program
+PASS  Tab order follows the visual order (target=1, table=8, language=17, save=23)
+PASS  four digits get a colon like the web version (got '01:45')
+PASS  invalid duration: Save keeps the window open
+PASS  invalid duration is flagged on the field (ItemStatus 'Invalid value')
+PASS  the live region's accessible name is the message itself ('Enter the presentation time as hh:mm (hours:minutes) from 00:01 to 99:59, or as four digits such as 0130. Minutes are 00 to 59. No settings were saved.')
+PASS  Escape hides the window (and it leaves the UI Automation tree)
+PASS  starting the program again opens the running instance's settings (not only the tray)
+PASS  Escape discarded the staged duration (got '00:30', saved value '00:30')
+PASS  Save hides the window
+PASS  focus returns to the window that was active before
+PASS  Save persisted the duration
+PASS  before the switch the notice is in English
+PASS  the language list offers Korean under its own name ('한국어')
+PASS  Save with a new language hides the window
+PASS  the language is stored in the settings file ("Language": "Korean")
+PASS  after Save the window title is the Korean one without a restart ('DotPad PowerPoint Bridge 설정')
+PASS  buttons are relabelled ('저장 후 닫기(V)')
+PASS  section headers are relabelled ('1. 발표 대상')
+PASS  field names are relabelled ('발표 시간 hh:mm (시간:분)')
+PASS  the DotPad key guide is rewritten
+PASS  a notice made before the switch now reads in Korean ('발표 시간을 30분(으)로 저장했습니다. 타이머는 시작되지 않았습니다.')
+PASS  access keys are the same letters in both languages (27 compared)
+PASS  the original language choice is saved again
+INFO  1 PowerPoint process(es) without a window were still exiting (left by an earlier test run); a new PowerPoint is started for the hotkey test
+FAIL  Ctrl+, in PowerPoint opens the settings window
+PASS  Ctrl+, in another program is not intercepted (settings stay closed)
+PASS  the window is back in its original language (English)
+PASS  the exit button ends the app
+PASS  PowerPoint keeps running after the app exits
+INFO  the settings file was put back as it was before the audit
+RESULT: 1 check(s) failed

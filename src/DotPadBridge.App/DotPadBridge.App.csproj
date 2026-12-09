@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>DotPadBridge.App</RootNamespace>
+    <AssemblyName>DotPadPowerPointBridge</AssemblyName>
+    <UseWPF>true</UseWPF>
+    <!-- Only for System.Windows.Forms.NotifyIcon (tray entry point). -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\bridge.ico</ApplicationIcon>
+    <!-- Portable, self-contained folder. No single-file packing, no trimming,
+         no Native AOT: COM late binding and WPF are not validated for those. -->
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>false</PublishSingleFile>
+    <PublishTrimmed>false</PublishTrimmed>
+    <PublishAot>false</PublishAot>
+    <PublishReadyToRun>false</PublishReadyToRun>
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DotPadBridge.Windows\DotPadBridge.Windows.csproj" />
+    <Resource Include="Assets\bridge.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Avoid the WinForms/WPF ambiguity for common type names. -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+    <Using Include="System.IO" />
+  </ItemGroup>
+  <PropertyGroup>
+    <!-- WPF owns DPI awareness through app.manifest (PerMonitorV2); WinForms is used only for NotifyIcon. -->
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+  </PropertyGroup>
+</Project>

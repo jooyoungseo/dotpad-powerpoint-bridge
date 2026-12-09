@@ -1,0 +1,962 @@
+{
+  "en-ueb-g2": {
+    "liblouisVersion": "3.31.0",
+    "sameAsWeb": 38,
+    "sameAsSdkEngine": 13,
+    "total": 39,
+    "rows": [
+      {
+        "text": "그래서",
+        "nativeLiblouis": "04732D01190B260404732D033614260404732D0902020904",
+        "web": "04732D01190B260404732D033614260404732D0902020904",
+        "sdkEngine": "",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "그리고",
+        "nativeLiblouis": "04732D01190B260404732D031401090404732D0109113404",
+        "web": "04732D01190B260404732D031401090404732D0109113404",
+        "sdkEngine": "",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "그러나",
+        "nativeLiblouis": "04732D01190B260404732D033611090404732D0334142604",
+        "web": "04732D01190B260404732D033611090404732D0334142604",
+        "sdkEngine": "",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "그러면",
+        "nativeLiblouis": "04732D01190B260404732D033611090404732D0301363204",
+        "web": "04732D01190B260404732D033611090404732D0301363204",
+        "sdkEngine": "",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "그러므로",
+        "nativeLiblouis": "04732D01190B260404732D033611090404732D030309340404732D0326220904",
+        "web": "04732D01190B260404732D033611090404732D030309340404732D0326220904",
+        "sdkEngine": "",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "그런데",
+        "nativeLiblouis": "04732D01190B260404732D03360B340404732D0312363404",
+        "web": "04732D01190B260404732D03360B340404732D0312363404",
+        "sdkEngine": "",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "그리하여",
+        "nativeLiblouis": "04732D01190B260404732D031401090404732D192222260404732D0922110904",
+        "web": "04732D01190B260404732D031401090404732D192222260404732D0922110904",
+        "sdkEngine": "",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "가 나 다",
+        "nativeLiblouis": "04732D01093434040004732D03341426040004732D0306113204",
+        "web": "04732D01093434040004732D03341426040004732D0306113204",
+        "sdkEngine": "",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "것",
+        "nativeLiblouis": "04732D0109261204",
+        "web": "04732D0109261204",
+        "sdkEngine": "",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "억 언 얼 연 열 영",
+        "nativeLiblouis": "04732D09220322040004732D09220326040004732D09220309040004732D09220B34040004732D09220B32040004732D0916340204",
+        "web": "04732D09220322040004732D09220326040004732D09220309040004732D09220B34040004732D09220B32040004732D0916340204",
+        "sdkEngine": "",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "옥 온 옹 운 울 은 을 인",
+        "nativeLiblouis": "04732D09160622040004732D09160626040004732D09161214040004732D09160332040004732D09160326040004732D09363234040004732D09363232040004732D0936362604",
+        "web": "04732D09160622040004732D09160626040004732D09161214040004732D09160332040004732D09160326040004732D09363234040004732D09363232040004732D0936362604",
+        "sdkEngine": "",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "점자 디스플레이",
+        "nativeLiblouis": "04732D092602340404732D09361434040004732D032202320404732D090601320404732D192234090404732D032634260404732D0936363204",
+        "web": "04732D092602340404732D09361434040004732D032202320404732D090601320404732D192234090404732D032634260404732D0936363204",
+        "sdkEngine": "",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "발표자 노트",
+        "nativeLiblouis": "04732D030902090404732D193222090404732D09361434040004732D030236260404732D1906032604",
+        "web": "04732D030902090404732D193222090404732D09361434040004732D030236260404732D1906032604",
+        "sdkEngine": "",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "다음 슬라이드",
+        "nativeLiblouis": "04732D030611320404732D09363209040004732D090601090404732D033636090404732D093636320404732D0332190904",
+        "web": "04732D030611320404732D09363209040004732D090601090404732D033636090404732D093636320404732D0332190904",
+        "sdkEngine": "",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "PowerPoint 발표 2026년",
+        "nativeLiblouis": "200F2A3B200F15141E0004732D030902090404732D1932220904003C031A030B04732D0302323204",
+        "web": "200F2A3B200F15141E0004732D030902090404732D1932220904003C031A030B04732D0302323204",
+        "sdkEngine": "200F2A3B200F15141E000000003C031A030B",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "안녕하세요, DotPad!",
+        "nativeLiblouis": "04732D092232260404732D030222220404732D192222260404732D090212260404732D091614320402002019151E200F011916",
+        "web": "04732D092232260404732D030222220404732D192222260404732D090212260404732D091614320402002019151E200F011916",
+        "sdkEngine": "02002019151E200F011916",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "maidr 데이터 시각화",
+        "nativeLiblouis": "0D010A19170004732D031236340404732D093636320404732D19021234040004732D090619090404732D010934020404732D1916223204",
+        "web": "0D010A19170004732D031236340404732D093636320404732D19021234040004732D090619090404732D010934020404732D1916223204",
+        "sdkEngine": "0D010A1917",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "AI와 접근성",
+        "nativeLiblouis": "2020010A04732D09163234040004732D092602020404732D01190B090404732D0902120204",
+        "web": "2020010A04732D09163234040004732D092602020404732D01190B090404732D0902120204",
+        "sdkEngine": "2020010A",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "123",
+        "nativeLiblouis": "3C010309",
+        "web": "3C010309",
+        "sdkEngine": "3C010309",
+        "matchWeb": true,
+        "matchSdk": true
+      },
+      {
+        "text": "3.14",
+        "nativeLiblouis": "3C09320119",
+        "web": "3C09320119",
+        "sdkEngine": "3C09320119",
+        "matchWeb": true,
+        "matchSdk": true
+      },
+      {
+        "text": "1,000원",
+        "nativeLiblouis": "3C01021A1A1A04732D0916193404",
+        "web": "3C01021A1A1A04732D0916193404",
+        "sdkEngine": "3C01021A1A1A",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "50%",
+        "nativeLiblouis": "3C111A2834",
+        "web": "3C111A2834",
+        "sdkEngine": "3C111A2834",
+        "matchWeb": true,
+        "matchSdk": true
+      },
+      {
+        "text": "(괄호)",
+        "nativeLiblouis": "102304732D011934320404732D1916122604101C",
+        "web": "102304732D011934320404732D1916122604101C",
+        "sdkEngine": "10230000101C",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "\"인용\"",
+        "nativeLiblouis": "203604732D093636260404732D09160114042036",
+        "web": "203604732D093636260404732D09160114042036",
+        "sdkEngine": "26000034",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "A-B",
+        "nativeLiblouis": "200124302003",
+        "web": "200124302003",
+        "sdkEngine": "200124302003",
+        "matchWeb": true,
+        "matchSdk": true
+      },
+      {
+        "text": "2026-11-23",
+        "nativeLiblouis": "3C031A030B243C0101243C0309",
+        "web": "3C031A030B243C0101243C0309",
+        "sdkEngine": "3C031A030B243C0101243C0309",
+        "matchWeb": true,
+        "matchSdk": true
+      },
+      {
+        "text": "10:30",
+        "nativeLiblouis": "3C011A123C091A",
+        "web": "3C011A123C091A",
+        "sdkEngine": "3C011A123C091A",
+        "matchWeb": true,
+        "matchSdk": true
+      },
+      {
+        "text": "the and for with",
+        "nativeLiblouis": "2E002F003F003E",
+        "web": "2E002F003F003E",
+        "sdkEngine": "2E002F003F003E",
+        "matchWeb": true,
+        "matchSdk": true
+      },
+      {
+        "text": "Hello world",
+        "nativeLiblouis": "20131107071500383A",
+        "web": "20131107071500383A",
+        "sdkEngine": "20131107071500383A",
+        "matchWeb": true,
+        "matchSdk": true
+      },
+      {
+        "text": "Accessible presentations with DotPad",
+        "nativeLiblouis": "200112110E0E0A030711000F17110E221E01301D0E003E002019151E200F0119",
+        "web": "200112110E0E0A030711000F17110E221E01301D0E003E002019151E200F0119",
+        "sdkEngine": "200112110E0E0A030711000000000000000000000F17110E221E01301D0E003E00000000000000002019151E200F0119",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "It's 9:30 a.m.",
+        "nativeLiblouis": "202D040E003C0A123C091A0001320D32",
+        "web": "202D040E003C0A123C091A0001320D32",
+        "sdkEngine": "202D040E003C0A123C091A000132300D32",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "e-mail: test@example.com",
+        "nativeLiblouis": "3011240D010A0712001E110C0801112D010D0F07113209150D",
+        "web": "3011240D010A0712001E110C0801112D010D0F07113209150D",
+        "sdkEngine": "3011240D010A0712000000000000000000000000382C1E110C08112D010D0F07112809150D3831",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "Chapter 3: Results",
+        "nativeLiblouis": "2021010F1E3B003C0912002017110E25071E0E",
+        "web": "2021010F1E3B003C0912002017110E25071E0E",
+        "sdkEngine": "2021010F1E3B003C0912002017110E25071E0E",
+        "matchWeb": true,
+        "matchSdk": true
+      },
+      {
+        "text": "First, second; third.",
+        "nativeLiblouis": "200B0C02000E1109151D190600390A171932",
+        "web": "200B0C02000E1109151D190600390A171932",
+        "sdkEngine": "200B0C02000E1109151D190600390A171932",
+        "matchWeb": true,
+        "matchSdk": true
+      },
+      {
+        "text": "Question? Answer!",
+        "nativeLiblouis": "20101F260020011D0E3A3B16",
+        "web": "20101F260020011D0E3A3B16",
+        "sdkEngine": "20101F260020011D0E3A3B16",
+        "matchWeb": true,
+        "matchSdk": true
+      },
+      {
+        "text": "시각장애인 발표자가 점자 디스플레이로 현재 슬라이드와 다음 슬라이드를 동시에 읽을 수 있습니다.",
+        "nativeLiblouis": "04732D090619090404732D010934020404732D093601220404732D092216340404732D09363626040004732D030902090404732D193222090404732D093614340404732D01093434040004732D092602340404732D09361434040004732D032202320404732D090601320404732D192234090404732D032634260404732D093636320404732D03262209040004732D191634320404732D09360109040004732D090601090404732D033636090404732D093636320404732D033219090404732D09163234040004732D030611320404732D09363209040004732D090601090404732D033636090404732D093636320404732D033219090404732D03143609040004732D031219140404732D090619090404732D09221934040004732D093636190404732D09363232040004732D09060226040004732D093626260404732D090603220404732D030609260404732D030611320432",
+        "web": "04732D090619090404732D010934020404732D093601220404732D092216340404732D09363626040004732D030902090404732D193222090404732D093614340404732D01093434040004732D092602340404732D09361434040004732D032202320404732D090601320404732D192234090404732D032634260404732D093636320404732D03262209040004732D191634320404732D09360109040004732D090601090404732D033636090404732D093636320404732D033219090404732D09163234040004732D030611320404732D09363209040004732D090601090404732D033636090404732D093636320404732D033219090404732D03143609040004732D031219140404732D090619090404732D092219340400",
+        "sdkEngine": "32",
+        "matchWeb": false,
+        "matchSdk": false
+      },
+      {
+        "text": "Blind presenters can read the current slide, the next slide, and their speaker notes on a multiline tactile display.",
+        "nativeLiblouis": "200307000F17110E221E3B0E000900170219002E0009251717221E000E070A191102002E001D112D1E000E070A191102002F00382E000E0F02053B001D151E110E00151D0001000D25071E0A071411001E01091E0A071100320F07013D32",
+        "web": "200307000F17110E221E3B0E000900170219002E0009251717221E000E070A191102002E001D112D1E000E070A191102002F00382E000E0F02053B001D151E110E00151D0001000D25071E0A071411001E01091E0A071100320F07013D32",
+        "sdkEngine": "200307000F17110E221E3B0E000900170219002E09251717221E000E070A191102002E001D112D1E0E070A191102002F00382E000E0F02053B0000001D151E110E00151D0001000D25071E0A071411001E01091E0A071100320F07013D32",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "  leading and trailing spaces  ",
+        "nativeLiblouis": "0702192C002F001E17010A072C000E0F0109110E",
+        "web": "0702192C002F001E17010A072C000E0F0109110E",
+        "sdkEngine": "0702192C002F001E17010A072C000E0F0109110E",
+        "matchWeb": true,
+        "matchSdk": true
+      },
+      {
+        "text": "tab\tseparated",
+        "nativeLiblouis": "1E0103000E110F1C011E2B",
+        "web": "1E0103000E110F1C011E2B",
+        "sdkEngine": "1E0103000E110F1C011E2B",
+        "matchWeb": true,
+        "matchSdk": true
+      }
+    ]
+  },
+  "en-ueb-g1": {
+    "liblouisVersion": "3.31.0",
+    "sameAsWeb": 38,
+    "sameAsSdkEngine": 11,
+    "total": 39,
+    "rows": [
+      {
+        "text": "그래서",
+        "nativeLiblouis": "04732D01190B260404732D033614260404732D0902020904",
+        "web": "04732D01190B260404732D033614260404732D0902020904",
+        "sdkEngine": "",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "그리고",
+        "nativeLiblouis": "04732D01190B260404732D031401090404732D0109113404",
+        "web": "04732D01190B260404732D031401090404732D0109113404",
+        "sdkEngine": "",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "그러나",
+        "nativeLiblouis": "04732D01190B260404732D033611090404732D0334142604",
+        "web": "04732D01190B260404732D033611090404732D0334142604",
+        "sdkEngine": "",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "그러면",
+        "nativeLiblouis": "04732D01190B260404732D033611090404732D0301363204",
+        "web": "04732D01190B260404732D033611090404732D0301363204",
+        "sdkEngine": "",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "그러므로",
+        "nativeLiblouis": "04732D01190B260404732D033611090404732D030309340404732D0326220904",
+        "web": "04732D01190B260404732D033611090404732D030309340404732D0326220904",
+        "sdkEngine": "",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "그런데",
+        "nativeLiblouis": "04732D01190B260404732D03360B340404732D0312363404",
+        "web": "04732D01190B260404732D03360B340404732D0312363404",
+        "sdkEngine": "",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "그리하여",
+        "nativeLiblouis": "04732D01190B260404732D031401090404732D192222260404732D0922110904",
+        "web": "04732D01190B260404732D031401090404732D192222260404732D0922110904",
+        "sdkEngine": "",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "가 나 다",
+        "nativeLiblouis": "04732D01093434040004732D03341426040004732D0306113204",
+        "web": "04732D01093434040004732D03341426040004732D0306113204",
+        "sdkEngine": "",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "것",
+        "nativeLiblouis": "04732D0109261204",
+        "web": "04732D0109261204",
+        "sdkEngine": "",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "억 언 얼 연 열 영",
+        "nativeLiblouis": "04732D09220322040004732D09220326040004732D09220309040004732D09220B34040004732D09220B32040004732D0916340204",
+        "web": "04732D09220322040004732D09220326040004732D09220309040004732D09220B34040004732D09220B32040004732D0916340204",
+        "sdkEngine": "",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "옥 온 옹 운 울 은 을 인",
+        "nativeLiblouis": "04732D09160622040004732D09160626040004732D09161214040004732D09160332040004732D09160326040004732D09363234040004732D09363232040004732D0936362604",
+        "web": "04732D09160622040004732D09160626040004732D09161214040004732D09160332040004732D09160326040004732D09363234040004732D09363232040004732D0936362604",
+        "sdkEngine": "",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "점자 디스플레이",
+        "nativeLiblouis": "04732D092602340404732D09361434040004732D032202320404732D090601320404732D192234090404732D032634260404732D0936363204",
+        "web": "04732D092602340404732D09361434040004732D032202320404732D090601320404732D192234090404732D032634260404732D0936363204",
+        "sdkEngine": "",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "발표자 노트",
+        "nativeLiblouis": "04732D030902090404732D193222090404732D09361434040004732D030236260404732D1906032604",
+        "web": "04732D030902090404732D193222090404732D09361434040004732D030236260404732D1906032604",
+        "sdkEngine": "",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "다음 슬라이드",
+        "nativeLiblouis": "04732D030611320404732D09363209040004732D090601090404732D033636090404732D093636320404732D0332190904",
+        "web": "04732D030611320404732D09363209040004732D090601090404732D033636090404732D093636320404732D0332190904",
+        "sdkEngine": "",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "PowerPoint 발표 2026년",
+        "nativeLiblouis": "200F153A1117200F150A1D1E0004732D030902090404732D1932220904003C031A030B04732D0302323204",
+        "web": "200F153A1117200F150A1D1E0004732D030902090404732D1932220904003C031A030B04732D0302323204",
+        "sdkEngine": "200F153A1117200F150A1D1E00000000000000003C031A030B",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "안녕하세요, DotPad!",
+        "nativeLiblouis": "04732D092232260404732D030222220404732D192222260404732D090212260404732D091614320402002019151E200F011916",
+        "web": "04732D092232260404732D030222220404732D192222260404732D090212260404732D091614320402002019151E200F011916",
+        "sdkEngine": "02002019151E200F011916",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "maidr 데이터 시각화",
+        "nativeLiblouis": "0D010A19170004732D031236340404732D093636320404732D19021234040004732D090619090404732D010934020404732D1916223204",
+        "web": "0D010A19170004732D031236340404732D093636320404732D19021234040004732D090619090404732D010934020404732D1916223204",
+        "sdkEngine": "0D010A1917",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "AI와 접근성",
+        "nativeLiblouis": "2020010A04732D09163234040004732D092602020404732D01190B090404732D0902120204",
+        "web": "2020010A04732D09163234040004732D092602020404732D01190B090404732D0902120204",
+        "sdkEngine": "2020010A",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "123",
+        "nativeLiblouis": "3C010309",
+        "web": "3C010309",
+        "sdkEngine": "3C010309",
+        "matchWeb": true,
+        "matchSdk": true
+      },
+      {
+        "text": "3.14",
+        "nativeLiblouis": "3C09320119",
+        "web": "3C09320119",
+        "sdkEngine": "3C09320119",
+        "matchWeb": true,
+        "matchSdk": true
+      },
+      {
+        "text": "1,000원",
+        "nativeLiblouis": "3C01021A1A1A04732D0916193404",
+        "web": "3C01021A1A1A04732D0916193404",
+        "sdkEngine": "3C01021A1A1A",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "50%",
+        "nativeLiblouis": "3C111A2834",
+        "web": "3C111A2834",
+        "sdkEngine": "3C111A2834",
+        "matchWeb": true,
+        "matchSdk": true
+      },
+      {
+        "text": "(괄호)",
+        "nativeLiblouis": "102304732D011934320404732D1916122604101C",
+        "web": "102304732D011934320404732D1916122604101C",
+        "sdkEngine": "10230000101C",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "\"인용\"",
+        "nativeLiblouis": "203604732D093636260404732D09160114042036",
+        "web": "203604732D093636260404732D09160114042036",
+        "sdkEngine": "26000034",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "A-B",
+        "nativeLiblouis": "2001242003",
+        "web": "2001242003",
+        "sdkEngine": "2001242003",
+        "matchWeb": true,
+        "matchSdk": true
+      },
+      {
+        "text": "2026-11-23",
+        "nativeLiblouis": "3C031A030B243C0101243C0309",
+        "web": "3C031A030B243C0101243C0309",
+        "sdkEngine": "3C031A030B243C0101243C0309",
+        "matchWeb": true,
+        "matchSdk": true
+      },
+      {
+        "text": "10:30",
+        "nativeLiblouis": "3C011A123C091A",
+        "web": "3C011A123C091A",
+        "sdkEngine": "3C011A123C091A",
+        "matchWeb": true,
+        "matchSdk": true
+      },
+      {
+        "text": "the and for with",
+        "nativeLiblouis": "1E131100011D19000B1517003A0A1E13",
+        "web": "1E131100011D19000B1517003A0A1E13",
+        "sdkEngine": "1E131100011D19000B1517003A0A1E13",
+        "matchWeb": true,
+        "matchSdk": true
+      },
+      {
+        "text": "Hello world",
+        "nativeLiblouis": "201311070715003A15170719",
+        "web": "201311070715003A15170719",
+        "sdkEngine": "201311070715003A15170719",
+        "matchWeb": true,
+        "matchSdk": true
+      },
+      {
+        "text": "Accessible presentations with DotPad",
+        "nativeLiblouis": "20010909110E0E0A030711000F17110E111D1E011E0A151D0E003A0A1E13002019151E200F0119",
+        "web": "20010909110E0E0A030711000F17110E111D1E011E0A151D0E003A0A1E13002019151E200F0119",
+        "sdkEngine": "20010909110E0E0A0307110000000000000000000F17110E111D1E011E0A151D0E003A0A1E1300002019151E200F0119",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "It's 9:30 a.m.",
+        "nativeLiblouis": "200A1E040E003C0A123C091A0001320D32",
+        "web": "200A1E040E003C0A123C091A0001320D32",
+        "sdkEngine": "200A1E040E003C0A123C091A0001320D32",
+        "matchWeb": true,
+        "matchSdk": true
+      },
+      {
+        "text": "e-mail: test@example.com",
+        "nativeLiblouis": "11240D010A0712001E110E1E0801112D010D0F07113209150D",
+        "web": "11240D010A0712001E110E1E0801112D010D0F07113209150D",
+        "sdkEngine": "11240D010A071200000000000000000000000000382C1E110E1E08112D010D0F07112809150D3831",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "Chapter 3: Results",
+        "nativeLiblouis": "200913010F1E1117003C0912002017110E25071E0E",
+        "web": "200913010F1E1117003C0912002017110E25071E0E",
+        "sdkEngine": "200913010F1E1117003C091200000000000000002017110E25071E0E",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "First, second; third.",
+        "nativeLiblouis": "200B0A170E1E02000E1109151D1906001E130A171932",
+        "web": "200B0A170E1E02000E1109151D1906001E130A171932",
+        "sdkEngine": "200B0A170E1E02000E1109151D190600000000001E130A171932",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "Question? Answer!",
+        "nativeLiblouis": "201F25110E1E0A151D260020011D0E3A111716",
+        "web": "201F25110E1E0A151D260020011D0E3A111716",
+        "sdkEngine": "201F25110E1E0A151D260020011D0E3A111716",
+        "matchWeb": true,
+        "matchSdk": true
+      },
+      {
+        "text": "시각장애인 발표자가 점자 디스플레이로 현재 슬라이드와 다음 슬라이드를 동시에 읽을 수 있습니다.",
+        "nativeLiblouis": "04732D090619090404732D010934020404732D093601220404732D092216340404732D09363626040004732D030902090404732D193222090404732D093614340404732D01093434040004732D092602340404732D09361434040004732D032202320404732D090601320404732D192234090404732D032634260404732D093636320404732D03262209040004732D191634320404732D09360109040004732D090601090404732D033636090404732D093636320404732D033219090404732D09163234040004732D030611320404732D09363209040004732D090601090404732D033636090404732D093636320404732D033219090404732D03143609040004732D031219140404732D090619090404732D09221934040004732D093636190404732D09363232040004732D09060226040004732D093626260404732D090603220404732D030609260404732D030611320432",
+        "web": "04732D090619090404732D010934020404732D093601220404732D092216340404732D09363626040004732D030902090404732D193222090404732D093614340404732D01093434040004732D092602340404732D09361434040004732D032202320404732D090601320404732D192234090404732D032634260404732D093636320404732D03262209040004732D191634320404732D09360109040004732D090601090404732D033636090404732D093636320404732D033219090404732D09163234040004732D030611320404732D09363209040004732D090601090404732D033636090404732D093636320404732D033219090404732D03143609040004732D031219140404732D090619090404732D092219340400",
+        "sdkEngine": "32",
+        "matchWeb": false,
+        "matchSdk": false
+      },
+      {
+        "text": "Blind presenters can read the current slide, the next slide, and their speaker notes on a multiline tactile display.",
+        "nativeLiblouis": "2003070A1D19000F17110E111D1E11170E0009011D0017110119001E13110009251717111D1E000E070A191102001E1311001D112D1E000E070A19110200011D19001E13110A17000E0F1101051117001D151E110E00151D0001000D25071E0A070A1D11001E01091E0A071100190A0E0F07013D32",
+        "web": "2003070A1D19000F17110E111D1E11170E0009011D0017110119001E13110009251717111D1E000E070A191102001E1311001D112D1E000E070A19110200011D19001E13110A17000E0F1101051117001D151E110E00151D0001000D25071E0A070A1D11001E01091E0A071100190A0E0F07013D32",
+        "sdkEngine": "2003070A1D19000F17110E111D1E11170E00000009011D0017110119001E13110009251717111D1E0E070A191102001E1311001D112D1E00000000000E070A19110200011D19001E13110A17000000000E0F1101051117001D151E110E00151D000100000D25071E0A070A1D11001E01091E0A0711000000190A0E0F07013D32",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "  leading and trailing spaces  ",
+        "nativeLiblouis": "071101190A1D1B00011D19001E17010A070A1D1B000E0F0109110E",
+        "web": "071101190A1D1B00011D19001E17010A070A1D1B000E0F0109110E",
+        "sdkEngine": "071101190A1D1B00011D19001E17010A070A1D1B0E0F0109110E",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "tab\tseparated",
+        "nativeLiblouis": "1E0103000E110F0117011E1119",
+        "web": "1E0103000E110F0117011E1119",
+        "sdkEngine": "1E0103000E110F0117011E1119",
+        "matchWeb": true,
+        "matchSdk": true
+      }
+    ]
+  },
+  "ko-g2": {
+    "liblouisVersion": "3.31.0",
+    "sameAsWeb": 39,
+    "sameAsSdkEngine": 25,
+    "total": 39,
+    "rows": [
+      {
+        "text": "그래서",
+        "nativeLiblouis": "010E",
+        "web": "010E",
+        "sdkEngine": "010E",
+        "matchWeb": true,
+        "matchSdk": true
+      },
+      {
+        "text": "그리고",
+        "nativeLiblouis": "0125",
+        "web": "0125",
+        "sdkEngine": "0125",
+        "matchWeb": true,
+        "matchSdk": true
+      },
+      {
+        "text": "그러나",
+        "nativeLiblouis": "0109",
+        "web": "0109",
+        "sdkEngine": "0109",
+        "matchWeb": true,
+        "matchSdk": true
+      },
+      {
+        "text": "그러면",
+        "nativeLiblouis": "0112",
+        "web": "0112",
+        "sdkEngine": "0112",
+        "matchWeb": true,
+        "matchSdk": true
+      },
+      {
+        "text": "그러므로",
+        "nativeLiblouis": "0122",
+        "web": "0122",
+        "sdkEngine": "0122",
+        "matchWeb": true,
+        "matchSdk": true
+      },
+      {
+        "text": "그런데",
+        "nativeLiblouis": "011D",
+        "web": "011D",
+        "sdkEngine": "011D",
+        "matchWeb": true,
+        "matchSdk": true
+      },
+      {
+        "text": "그리하여",
+        "nativeLiblouis": "0131",
+        "web": "0131",
+        "sdkEngine": "0131",
+        "matchWeb": true,
+        "matchSdk": true
+      },
+      {
+        "text": "가 나 다",
+        "nativeLiblouis": "2B0009000A",
+        "web": "2B0009000A",
+        "sdkEngine": "2B0009000A",
+        "matchWeb": true,
+        "matchSdk": true
+      },
+      {
+        "text": "것",
+        "nativeLiblouis": "380E",
+        "web": "380E",
+        "sdkEngine": "380E",
+        "matchWeb": true,
+        "matchSdk": true
+      },
+      {
+        "text": "억 언 얼 연 열 영",
+        "nativeLiblouis": "39003E001E00210033003B",
+        "web": "39003E001E00210033003B",
+        "sdkEngine": "39003E001E00210033003B",
+        "matchWeb": true,
+        "matchSdk": true
+      },
+      {
+        "text": "옥 온 옹 운 울 은 을 인",
+        "nativeLiblouis": "2D0037003F001B002F0035002E001F",
+        "web": "2D0037003F001B002F0035002E001F",
+        "sdkEngine": "2D0037003F001B002F0035002E001F",
+        "matchWeb": true,
+        "matchSdk": true
+      },
+      {
+        "text": "점자 디스플레이",
+        "nativeLiblouis": "280E2228000A15202A192E101D15",
+        "web": "280E2228000A15202A192E101D15",
+        "sdkEngine": "280E2228000A15202A192E101D15",
+        "matchWeb": true,
+        "matchSdk": true
+      },
+      {
+        "text": "발표자 노트",
+        "nativeLiblouis": "1802192C28000925132A",
+        "web": "1802192C28000925132A",
+        "sdkEngine": "1802192C28000925132A",
+        "matchWeb": true,
+        "matchSdk": true
+      },
+      {
+        "text": "다음 슬라이드",
+        "nativeLiblouis": "0A232A2200202E1023150A2A",
+        "web": "0A232A2200202E1023150A2A",
+        "sdkEngine": "0A232A2200202E1023150A2A",
+        "matchWeb": true,
+        "matchSdk": true
+      },
+      {
+        "text": "PowerPoint 발표 2026년",
+        "nativeLiblouis": "200F2A3B200F15141E001802192C003C031A030B000921",
+        "web": "200F2A3B200F15141E001802192C003C031A030B000921",
+        "sdkEngine": "34200F2A3B200F15141E32001802192C000000003C031A030B000921",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "안녕하세요, DotPad!",
+        "nativeLiblouis": "2312093B1A201D2C10002019151E200F011938",
+        "web": "2312093B1A201D2C10002019151E200F011938",
+        "sdkEngine": "2312093B1A201D2C1000342019151E200F011916",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "maidr 데이터 시각화",
+        "nativeLiblouis": "0D010A1917000A1D15130E0020152B011A27",
+        "web": "0D010A1917000A1D15130E0020152B011A27",
+        "sdkEngine": "340D010A191732000A1D15130E0020152B011A27",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "AI와 접근성",
+        "nativeLiblouis": "2020010A2700280E030835203B",
+        "web": "2020010A2700280E030835203B",
+        "sdkEngine": "342020010A322700280E030835203B",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "123",
+        "nativeLiblouis": "3C010309",
+        "web": "3C010309",
+        "sdkEngine": "3C010309",
+        "matchWeb": true,
+        "matchSdk": true
+      },
+      {
+        "text": "3.14",
+        "nativeLiblouis": "3C09040119",
+        "web": "3C09040119",
+        "sdkEngine": "3C09320119",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "1,000원",
+        "nativeLiblouis": "3C01101A1A1A0F12",
+        "web": "3C01101A1A1A0F12",
+        "sdkEngine": "3C01021A1A1A0F12",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "50%",
+        "nativeLiblouis": "3C111A340F",
+        "web": "3C111A340F",
+        "sdkEngine": "3C111A340F",
+        "matchWeb": true,
+        "matchSdk": true
+      },
+      {
+        "text": "(괄호)",
+        "nativeLiblouis": "240827021A2524",
+        "web": "240827021A2524",
+        "sdkEngine": "26040827021A252034",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "\"인용\"",
+        "nativeLiblouis": "101F2C3610",
+        "web": "101F2C3610",
+        "sdkEngine": "101F2C3610",
+        "matchWeb": true,
+        "matchSdk": true
+      },
+      {
+        "text": "A-B",
+        "nativeLiblouis": "200124302003",
+        "web": "200124302003",
+        "sdkEngine": "200124302003",
+        "matchWeb": true,
+        "matchSdk": true
+      },
+      {
+        "text": "2026-11-23",
+        "nativeLiblouis": "3C031A030B240101240309",
+        "web": "3C031A030B240101240309",
+        "sdkEngine": "3C031A030B240101240309",
+        "matchWeb": true,
+        "matchSdk": true
+      },
+      {
+        "text": "10:30",
+        "nativeLiblouis": "3C011A1002091A",
+        "web": "3C011A1002091A",
+        "sdkEngine": "3C011A1002091A",
+        "matchWeb": true,
+        "matchSdk": true
+      },
+      {
+        "text": "the and for with",
+        "nativeLiblouis": "2E2F3F3E",
+        "web": "2E2F3F3E",
+        "sdkEngine": "2E002F003F003E",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "Hello world",
+        "nativeLiblouis": "20131107071500383A",
+        "web": "20131107071500383A",
+        "sdkEngine": "20131107071500383A",
+        "matchWeb": true,
+        "matchSdk": true
+      },
+      {
+        "text": "Accessible presentations with DotPad",
+        "nativeLiblouis": "200112110E0E0A3C000F17110E221E201D0E003E002019151E200F0119",
+        "web": "200112110E0E0A3C000F17110E221E201D0E003E002019151E200F0119",
+        "sdkEngine": "200112110E0E0A030711000000000000000000000F17110E221E01301D0E003E00000000000000002019151E200F0119",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "It's 9:30 a.m.",
+        "nativeLiblouis": "202D040E003C0A1002091A0001320D32",
+        "web": "202D040E003C0A1002091A0001320D32",
+        "sdkEngine": "202D040E003C0A1002091A000132300D32",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "e-mail: test@example.com",
+        "nativeLiblouis": "3011240D010A07100200382C1E110E1E08112D010D0F07112809150D3831",
+        "web": "3011240D010A07100200382C1E110E1E08112D010D0F07112809150D3831",
+        "sdkEngine": "3011240D010A07100200000000000000000000001E110C0801112D010D0F07113209150D",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "Chapter 3: Results",
+        "nativeLiblouis": "2021010F1E3B003C091002002017110E25071E0E",
+        "web": "2021010F1E3B003C091002002017110E25071E0E",
+        "sdkEngine": "2021010F1E3B003C091002002017110E25071E0E",
+        "matchWeb": true,
+        "matchSdk": true
+      },
+      {
+        "text": "First, second; third.",
+        "nativeLiblouis": "200B0C10000E1109151D19300600390A171932",
+        "web": "200B0C10000E1109151D19300600390A171932",
+        "sdkEngine": "200B0C10000E1109151D19300600390A171932",
+        "matchWeb": true,
+        "matchSdk": true
+      },
+      {
+        "text": "Question? Answer!",
+        "nativeLiblouis": "20101F260020011D0E3A3B38",
+        "web": "20101F260020011D0E3A3B38",
+        "sdkEngine": "20101F260020011D0E3A3B16",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "시각장애인 발표자가 점자 디스플레이로 현재 슬라이드와 다음 슬라이드를 동시에 읽을 수 있습니다.",
+        "nativeLiblouis": "20152B012836171F001802192C282B00280E2228000A15202A192E101D151025001A21281700202E1023150A2A27000A232A2200202E1023150A2A102E000A3F20151D001502012E00200D00150C202A0309150A32",
+        "web": "20152B012836171F001802192C282B00280E2228000A15202A192E101D151025001A21281700202E1023150A2A27000A232A2200202E1023150A2A102E000A3F20151D001502012E00200D00150C202A0309150A32",
+        "sdkEngine": "20152B012836171F001802192C282B00280E22280A15202A192E101D151025001A21281700000000202E1023150A2A27000A232A2200000000000000202E1023150A2A102E000A3F20151D001502012E200D00150C202A0309150A32",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "Blind presenters can read the current slide, the next slide, and their speaker notes on a multiline tactile display.",
+        "nativeLiblouis": "200307000F17110E221E3B0E000900170219002E0009251717221E000E070A191110002E001D112D1E000E070A191110002F00382E000E0F02053B001D151E110E00151D0001000D25071E0A071411001E01091E0A071100320F07013D32",
+        "web": "200307000F17110E221E3B0E000900170219002E0009251717221E000E070A191110002E001D112D1E000E070A191110002F00382E000E0F02053B001D151E110E00151D0001000D25071E0A071411001E01091E0A071100320F07013D32",
+        "sdkEngine": "200307000F17110E221E3B0E000900170219002E09251717221E000E070A191110002E001D112D1E0E070A191110002F00382E000E0F02053B0000001D151E110E00151D0001000D25071E0A071411001E01091E0A071100320F07013D32",
+        "matchWeb": true,
+        "matchSdk": false
+      },
+      {
+        "text": "  leading and trailing spaces  ",
+        "nativeLiblouis": "0702192C002F001E17010A072C000E0F0109110E",
+        "web": "0702192C002F001E17010A072C000E0F0109110E",
+        "sdkEngine": "0702192C002F001E17010A072C000E0F0109110E",
+        "matchWeb": true,
+        "matchSdk": true
+      },
+      {
+        "text": "tab\tseparated",
+        "nativeLiblouis": "1E0103000E110F1C011E2B",
+        "web": "1E0103000E110F1C011E2B",
+        "sdkEngine": "1E0103000E110F1C011E2B",
+        "matchWeb": true,
+        "matchSdk": true
+      }
+    ]
+  }
+}
