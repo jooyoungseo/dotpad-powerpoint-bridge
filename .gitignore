@@ -1,0 +1,11 @@
+bin/
+obj/
+artifacts/
+TestResults/
+*.user
+.vs/
+# Binary SDK files are fetched by tools/fetch-sdk.ps1 (pinned commit + SHA-256).
+third_party/DotPadSDK/*/x64/
+third_party/DotPadSDK/*/x86/
+# Generated test decks are rebuilt by tests (kept reproducible, not hand-edited).
+testdata/generated/

@@ -1,0 +1,18 @@
+<Project>
+  <!-- Shared settings for every project in the solution. -->
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Deterministic>true</Deterministic>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <Product>DotPad PowerPoint Bridge</Product>
+    <Copyright>DotPad PowerPoint Bridge contributors</Copyright>
+    <Version>0.10.1</Version>
+    <InformationalVersion>0.10.1 (DotPad Windows SDK 3.0.2, .NET 10 LTS)</InformationalVersion>
+    <!-- Keep the framework's satellite resources small: Korean and English, the two interface languages. -->
+    <SatelliteResourceLanguages>ko;en</SatelliteResourceLanguages>
+    <!-- Windows-only application: platform-compatibility analysis adds no value. -->
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+  </PropertyGroup>
+</Project>
