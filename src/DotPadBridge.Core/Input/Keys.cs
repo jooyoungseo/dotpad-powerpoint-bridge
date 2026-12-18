@@ -58,6 +58,7 @@ public enum BridgeActionKind
     Page,
     ToggleNotes,
     ToggleTimer,
+    TogglePreviewLayout,
 }
 
 public sealed record BridgeAction(BridgeActionKind Kind, BufferRegion Region = BufferRegion.Current, int Delta = 0)
@@ -68,12 +69,13 @@ public sealed record BridgeAction(BridgeActionKind Kind, BufferRegion Region = B
 /// <summary>
 /// Key mapping kept from jy-a11y core.js keyAction (timer chord checked first):
 /// <list type="bullet">
-/// <item>Left panning + F1 + F3 + F4: timer start / pause / resume (both modes).</item>
-/// <item>F1 + F2: previous step; F3 + F4: next step (animation builds before slides, both modes).</item>
-/// <item>Left panning + F1 + F2: first slide; right panning + F3 + F4: last slide (both modes;
+/// <item>Left panning + F1 + F3 + F4: timer start / pause / resume (all modes).</item>
+/// <item>F1 + F2: previous step; F3 + F4: next step (animation builds before slides, all modes).</item>
+/// <item>Left panning + F1 + F2: first slide; right panning + F3 + F4: last slide (all modes;
 /// jy-a11y 1.3.11 LPF12 / RPF34).</item>
 /// <item>Left panning + F2 + F3 + F4: toggle speaker notes.</item>
-/// <item>Previews: F2 / F3 page the upcoming-slide buffer; left / right panning page the current slide.</item>
+/// <item>F2 + F3: switch preview layouts, leaving notes if open.</item>
+/// <item>Left / right panning page the current slide in either preview. F2 / F3 page the upcoming slide only in split view.</item>
 /// <item>Notes: left / right panning page the notes; F2 / F3 are inert. F1 and F4 alone are always inert.</item>
 /// </list>
 /// </summary>
@@ -81,6 +83,7 @@ public static class KeyActionMapper
 {
     public const DotPadKeys TimerChord = DotPadKeys.PanLeft | DotPadKeys.F1 | DotPadKeys.F3 | DotPadKeys.F4;
     public const DotPadKeys NotesChord = DotPadKeys.PanLeft | DotPadKeys.F2 | DotPadKeys.F3 | DotPadKeys.F4;
+    public const DotPadKeys PreviewLayoutChord = DotPadKeys.F2 | DotPadKeys.F3;
     public const DotPadKeys PreviousChord = DotPadKeys.F1 | DotPadKeys.F2;
     public const DotPadKeys NextChord = DotPadKeys.F3 | DotPadKeys.F4;
     public const DotPadKeys FirstChord = DotPadKeys.PanLeft | DotPadKeys.F1 | DotPadKeys.F2;
@@ -106,6 +109,11 @@ public static class KeyActionMapper
         if (chord == NotesChord)
         {
             return new BridgeAction(BridgeActionKind.ToggleNotes);
+        }
+
+        if (chord == PreviewLayoutChord)
+        {
+            return new BridgeAction(BridgeActionKind.TogglePreviewLayout);
         }
 
         if (chord == FirstChord)

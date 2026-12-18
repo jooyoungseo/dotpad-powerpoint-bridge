@@ -67,10 +67,11 @@ public static partial class UiText
 
         [TextId.OutputStatusName] = "Current output status",
         [TextId.NotesButtonToNotes] = "Show speaker _notes",
-        [TextId.NotesButtonToPreviews] = "Retur_n to previews",
-        [TextId.NotesHelp] = "Same as left panning + F2 + F3 + F4 on the DotPad. If the slide has no notes, the DotPad vibrates and the previews stay.",
+        [TextId.NotesButtonToPreviews] = "Retur_n to preview",
+        [TextId.NotesHelp] = "Same as left panning + F2 + F3 + F4 on the DotPad. Return to the selected preview by pressing it again. If there are no notes, the DotPad vibrates and keeps the preview.",
         [TextId.NotesStatusNotes] = "Notes mode",
-        [TextId.NotesStatusPreviews] = "Preview mode",
+        [TextId.NotesStatusPreviews] = "Split preview",
+        [TextId.NotesStatusCurrentOnly] = "Current slide only",
 
         [TextId.ReadingOrderLabel] = "Read_ing order",
         [TextId.ReadingOrderAuto] = "Automatic: title first, then an order that follows the columns (default)",
@@ -98,8 +99,10 @@ public static partial class UiText
             "F3 + F4 together: next step (the remaining animation steps first, then the next slide). " +
             "Left panning + F1 + F2: first slide. Right panning + F3 + F4: last slide (hidden slides are skipped, and that slide's animations start from the beginning). " +
             "Left or right panning alone: one page back or forward, in the current slide in previews and in the notes in notes mode. " +
-            "F2 or F3 alone: previous or next page of the next slide (previews only). F1 alone and F4 alone do nothing. " +
-            "Left panning + F2 + F3 + F4: speaker notes mode on or off (without notes: two short vibrations, and the previews stay). " +
+            "F2 + F3 together: switch between split preview (5 lines for the current slide, 2 for the next) and the current slide only (8 lines of 20 cells). " +
+            "In notes, this opens the other preview. The layout stays selected across slides until you reconnect or switch it again. " +
+            "F2 or F3 alone: previous or next page of the next slide in split preview only. F1 alone and F4 alone do nothing. " +
+            "Left panning + F2 + F3 + F4: open speaker notes or return to the selected preview. If there are no notes, the DotPad vibrates twice and keeps the preview. " +
             "Left panning + F1 + F3 + F4: timer start, pause, resume (a rising sound for start and resume, a falling sound for pause). " +
             "A chord runs once, after all its keys are released; the single-key actions of its keys do not run first. " +
             "A slide change puts all three reading positions back to the first page; a step change on the same slide keeps them. " +
@@ -167,8 +170,10 @@ public static partial class UiText
 
         [TextId.OutNoDevice] = "No DotPad is connected, so nothing is displayed.",
         [TextId.OutModeNotes] = "Mode: speaker notes (8 lines of 20 cells).",
-        [TextId.OutModePreviews] = "Mode: previews (current slide 5 lines, next slide 2 lines).",
+        [TextId.OutModePreviews] = "Mode: split preview (current slide 5 lines, next slide 2 lines).",
+        [TextId.OutModeCurrentOnly] = "Mode: current slide only (8 lines of 20 cells).",
         [TextId.OutPagesNotes] = "Notes page {0} of {1}.",
+        [TextId.OutPagesCurrentOnly] = "Current slide page {0} of {1}.",
         [TextId.OutPagesPreviews] = "Current slide page {0} of {1}, next slide page {2} of {3}.",
         [TextId.OutStatusLine] = "Status line: {0}.",
         [TextId.OutUnsupported] = "This slide has animations the bridge cannot follow ({0}). Content that has not appeared yet is never shown early.",
@@ -205,8 +210,8 @@ public static partial class UiText
         [TextId.NoticeMilestoneVibrated] = "{0}% elapsed. Requested {1}.",
         [TextId.NoticeMilestoneNoDevice] = "{0}% elapsed. No DotPad is connected, so the vibration was skipped.",
         [TextId.NoticeMilestoneBusy] = "{0}% elapsed. The previous vibration request was still in progress, so this one was skipped.",
-        [TextId.NoticeNoNotesStay] = "This slide has no speaker notes. The previews stay.",
-        [TextId.NoticeNoNotesBack] = "This slide has no speaker notes, so the display went back to the previews.",
+        [TextId.NoticeNoNotesStay] = "This slide has no speaker notes. The selected preview stays open.",
+        [TextId.NoticeNoNotesBack] = "This slide has no speaker notes, so the display returned to the selected preview.",
         [TextId.NoticeRenderFailed] = "The braille output could not be created. Check the braille table setting or try again. Details: {0}",
         [TextId.NoticeStatusLineFailed] = "The 20-cell status line could not be created. Reading positions are unchanged. Details: {0}",
         [TextId.NoticeEngineError] = "An error occurred: {0}",

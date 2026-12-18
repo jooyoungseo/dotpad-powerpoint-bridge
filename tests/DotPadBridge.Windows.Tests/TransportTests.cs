@@ -163,6 +163,14 @@ public class TransportTests : IClassFixture<TransportFixture>
         }
 
         Assert.Equal([KeyActionMapper.TimerChord], chords);
+        chords.Clear();
+        t.OnKeyDown(0x42, DotPadSdkKey.Function3, null);
+        t.OnKeyDown(0x42, DotPadSdkKey.Function2, null);
+        t.OnLegacyKey(0x42, DotKeyCode.Function23, null);
+        t.OnKeyUp(0x42, DotPadSdkKey.Function2, null);
+        Assert.Empty(chords);
+        t.OnKeyUp(0x42, DotPadSdkKey.Function3, null);
+        Assert.Equal([KeyActionMapper.PreviewLayoutChord], chords);
     }
 
     [Fact]
@@ -239,6 +247,7 @@ public class TransportTests : IClassFixture<TransportFixture>
 
     [Theory]
     [InlineData(DotKeyCode.Function12, DotPadKeys.F1 | DotPadKeys.F2)]
+    [InlineData(DotKeyCode.Function23, DotPadKeys.F2 | DotPadKeys.F3)]
     [InlineData(DotKeyCode.Function34, DotPadKeys.F3 | DotPadKeys.F4)]
     [InlineData(DotKeyCode.PanningLeft, DotPadKeys.PanLeft)]
     [InlineData(DotKeyCode.LeftPanningFunction1, DotPadKeys.PanLeft | DotPadKeys.F1)]

@@ -308,7 +308,7 @@ public sealed class BridgeEngine : IDisposable
             // A real slide change resets all positions. Notes mode survives only if notes exist.
             if (_buffers.Mode == DisplayMode.Notes && _snapshot.Current is { HasNotes: false })
             {
-                _buffers.SetMode(DisplayMode.Previews);
+                _buffers.SetMode(_buffers.PreviewMode);
                 Vibrate(VibrationPattern.NoNotes, "no notes");
                 Notice(MessageSeverity.Info, TextId.NoticeNoNotesBack);
             }
@@ -342,6 +342,10 @@ public sealed class BridgeEngine : IDisposable
                 break;
             case BridgeActionKind.ToggleNotes:
                 ToggleNotes();
+                break;
+            case BridgeActionKind.TogglePreviewLayout:
+                _buffers.TogglePreviewLayout();
+                _contentDirty = true;
                 break;
             case BridgeActionKind.PreviousStep when CanNavigate:
                 _controller?.Previous(message.AtMs);
@@ -402,7 +406,7 @@ public sealed class BridgeEngine : IDisposable
 
         if (_buffers.Mode == DisplayMode.Notes)
         {
-            _buffers.SetMode(DisplayMode.Previews);
+            _buffers.SetMode(_buffers.PreviewMode);
             _contentDirty = true;
             return;
         }
@@ -600,7 +604,7 @@ public sealed class BridgeEngine : IDisposable
             byte[] current = PreviewFormatter.Flatten(PreviewFormatter.Format(currentBlocks, Translate));
             byte[] upcoming = PreviewFormatter.Flatten(PreviewFormatter.Format(upcomingBlocks, Translate));
             byte[] notes = PreviewFormatter.Flatten(PreviewFormatter.Format(notesBlocks, Translate));
-            TactileFrame frame = FrameComposer.Compose(current, upcoming, notes, _buffers.Mode, _buffers.Offsets);
+            TactileFrame frame = FrameComposer.Compose(current, upcoming, notes, _buffers.Mode, _buffers.Offsets, _buffers.PreviewMode);
             if (Volatile.Read(ref _pendingContent) > 0)
             {
                 // Newer input is waiting: this result is already stale. Render the latest instead.

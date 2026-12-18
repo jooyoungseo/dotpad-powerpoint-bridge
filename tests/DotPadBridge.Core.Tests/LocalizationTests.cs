@@ -42,6 +42,16 @@ public partial class LocalizationTests
     }
 
     [Theory]
+    [InlineData(En, "F2 + F3 together:", "Current slide page 2 of 3.")]
+    [InlineData(Ko, "F2+F3 함께:", "현재 슬라이드 2/3쪽.")]
+    public void Preview_help_and_current_only_page_status_are_localized(UiLanguage language, string chord, string pages)
+    {
+        Assert.Contains(chord, UiText.Get(TextId.KeyHelp, language), StringComparison.Ordinal);
+        Assert.NotEqual(UiText.Get(TextId.OutModePreviews, language), UiText.Get(TextId.OutModeCurrentOnly, language));
+        Assert.Equal(pages, UiText.Format(TextId.OutPagesCurrentOnly, language, 2, 3));
+    }
+
+    [Theory]
     [InlineData("ko-KR", Ko)]
     [InlineData("ko", Ko)]
     [InlineData("en-US", En)]

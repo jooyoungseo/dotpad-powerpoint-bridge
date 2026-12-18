@@ -2,6 +2,10 @@
 
 English | [한국어](README.ko.md)
 
+**[Download the latest Windows x64 ZIP](https://github.com/jooyoungseo/dotpad-powerpoint-bridge/releases/latest/download/DotPadPowerPointBridge-win-x64.zip)** · [Release notes and SHA-256](https://github.com/jooyoungseo/dotpad-powerpoint-bridge/releases/latest)
+
+No build or installer required. Extract the whole ZIP, then run `DotPadPowerPointBridge.exe` inside the extracted folder.
+
 Present from Microsoft PowerPoint for Windows with a DotPad X. The bridge shows the current slide, the next slide and your speaker notes in braille on the DotPad, and the DotPad's keys move the presentation.
 
 ```text
@@ -12,7 +16,7 @@ PowerPoint  <->  DotPadPowerPointBridge.exe  <->  DotPad Windows SDK 3.0.2  <-> 
 - It uses no browser, no local web server and no Web Bluetooth.
 - Your screen reader's speech can stay on while you present.
 - The interface is in English or Korean. It follows the Windows display language, and you can change it in the settings.
-- It keeps the cell layout, keys, status line and timer rules of jy-a11y 1.3.11, a DotPad presenter tool for Reveal.js slides.
+- It keeps the cell layout, keys, status line and timer rules of [jy-a11y](https://github.com/jooyoungseo/jy-a11y), a DotPad presenter tool for Reveal.js slides.
 
 ## What you need
 
@@ -48,7 +52,8 @@ The program never connects to a device by itself and never reconnects by itself.
 - F3 + F4: next step. The remaining animation steps come first; after that, the next slide.
 - Left panning + F1 + F2: first slide. Right panning + F3 + F4: last slide. In a slide show these are the first and last slides the show really presents (hidden slides are skipped; a custom show uses its own order).
 - Left panning or right panning alone: one page back or forward. In previews this pages the current slide only; in notes mode it pages the notes.
-- F2 or F3 alone: previous or next page of the next slide (previews only).
+- **F2 + F3 together:** switch between the default split view and the current slide alone. Press again to switch back. From notes this returns to the other preview layout.
+- F2 or F3 alone: page backward or forward through the next slide in split view only.
 - Left panning + F2 + F3 + F4: speaker notes on or off. On a slide without notes the DotPad vibrates twice and the previews stay.
 - Left panning + F1 + F3 + F4: timer start, pause, resume.
 - F1 alone and F4 alone do nothing.
@@ -59,14 +64,16 @@ You can also move through the slides with the keyboard, a mouse or a remote. The
 
 ## What the DotPad shows
 
-Previews (the default):
+Split view (the default):
 
 - Top: the current slide, 5 lines of 20 cells.
 - Middle: one divider line.
 - Bottom: the next slide, 2 lines of 20 cells.
 - Content that an animation has not shown yet is never displayed early.
 
-Notes mode: your speaker notes, 8 lines of 20 cells.
+Current slide only (F2 + F3): all 8 lines of 20 cells show the current slide, without a divider or next slide. Pan left or right to read it. The status line and timer are unchanged. The layout stays selected across slides until you switch back or reconnect the DotPad.
+
+Notes mode: your speaker notes, 8 lines of 20 cells. Leaving notes with the notes chord restores the selected layout.
 
 Text keeps its structure where it can: title, paragraphs, lists, indentation, line breaks, centered and right-aligned lines. Lines break between words. Pictures and charts are read from their alternative text; decorative pictures, footers, dates and slide numbers are skipped.
 
@@ -141,6 +148,8 @@ The bridge's own source code is under the MIT License. The package also contains
 <!-- developers -->
 
 ## For developers
+
+Every push to `main` triggers a Windows x64 build. After the automated tests pass (excluding those requiring desktop PowerPoint), GitHub Actions publishes a portable ZIP and its SHA-256 checksum for that commit. The release tag identifies the version; the asset name stays the same so the download link above always points to the latest release.
 
 Source layout:
 

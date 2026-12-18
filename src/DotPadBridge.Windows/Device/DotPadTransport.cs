@@ -547,7 +547,7 @@ public sealed class DotPadTransport : IDotPadOutputDevice, IDotPadSdkEvents, IDi
         DotKeyCode.Function12 => DotPadKeys.F1 | DotPadKeys.F2,
         DotKeyCode.Function13 => DotPadKeys.F1 | DotPadKeys.F3,
         DotKeyCode.Function14 => DotPadKeys.F1 | DotPadKeys.F4,
-        DotKeyCode.Function23 => DotPadKeys.F2 | DotPadKeys.F3,
+        DotKeyCode.Function23 => KeyActionMapper.PreviewLayoutChord,
         DotKeyCode.Function24 => DotPadKeys.F2 | DotPadKeys.F4,
         DotKeyCode.Function34 => DotPadKeys.F3 | DotPadKeys.F4,
         DotKeyCode.PanningAll => DotPadKeys.PanLeft | DotPadKeys.PanRight,

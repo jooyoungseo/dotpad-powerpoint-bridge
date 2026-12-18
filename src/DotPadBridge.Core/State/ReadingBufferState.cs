@@ -14,7 +14,15 @@ namespace DotPadBridge.Core.State;
 /// </summary>
 public sealed class ReadingBufferState
 {
+    // Remember the first cell of the last explicitly selected page. Rounding it to
+    // an eight-row page and back must not walk the reader backwards on each toggle.
+    private int _currentAnchor;
+
+    public DisplayMode PreviewMode { get; private set; } = DisplayMode.Previews;
+
     public DisplayMode Mode { get; private set; } = DisplayMode.Previews;
+
+    private int CurrentCapacity => TactileGeometry.CurrentPageCapacity(PreviewMode);
 
     public BufferOffsets Offsets { get; private set; } = BufferOffsets.Zero;
 
@@ -31,14 +39,17 @@ public sealed class ReadingBufferState
         }
 
         SlideKey = slideKey;
-        Offsets = BufferOffsets.Zero;
+        ResetOffsets();
         return true;
     }
 
     /// <summary>Moves one region by whole pages, clamped to the last rendered page count.</summary>
     public bool Page(BufferRegion region, int delta)
     {
-        int count = LastFrame?.Get(region).Count ?? 1;
+        // A layout toggle and a pan can arrive in the same batch, before a new frame.
+        int count = region == BufferRegion.Current
+            ? PageInfo.PageCount(LastFrame?.Current.Cells ?? 0, CurrentCapacity)
+            : LastFrame?.Get(region).Count ?? 1;
         int current = Offsets.Get(region);
         int next = Math.Clamp(current + delta, 0, Math.Max(0, count - 1));
         if (next == current)
@@ -46,28 +57,54 @@ public sealed class ReadingBufferState
             return false;
         }
 
+        if (region == BufferRegion.Current)
+        {
+            _currentAnchor = next * CurrentCapacity;
+        }
+
         Offsets = Offsets.With(region, next);
         return true;
     }
 
-    public void SetMode(DisplayMode mode) => Mode = mode;
+    public void SetMode(DisplayMode mode)
+    {
+        Mode = mode;
+        if (mode != DisplayMode.Notes)
+        {
+            PreviewMode = mode;
+            Offsets = Offsets with { Current = _currentAnchor / CurrentCapacity };
+        }
+    }
+
+    public void TogglePreviewLayout() =>
+        SetMode(PreviewMode == DisplayMode.Previews ? DisplayMode.CurrentOnly : DisplayMode.Previews);
 
     /// <summary>Stores a rendered frame and adopts its (clamped) positions.</summary>
     public void ApplyFrame(TactileFrame frame)
     {
         LastFrame = frame;
+        // A build may remove the anchored row, even if its page still exists.
+        if (_currentAnchor >= frame.Current.Cells)
+        {
+            _currentAnchor = frame.Current.Offset * frame.Current.Capacity;
+        }
+
         Offsets = new BufferOffsets(frame.Current.Offset, frame.Upcoming.Offset, frame.Notes.Offset);
     }
 
     /// <summary>Back to previews at page 1 (new device connection, as jy-a11y connect()).</summary>
     public void ResetForNewConnection()
     {
-        Mode = DisplayMode.Previews;
-        Offsets = BufferOffsets.Zero;
+        ResetOffsets();
+        SetMode(DisplayMode.Previews);
         SlideKey = null;
         LastFrame = null;
     }
 
     /// <summary>Positions reset, mode kept (braille table changed).</summary>
-    public void ResetOffsets() => Offsets = BufferOffsets.Zero;
+    public void ResetOffsets()
+    {
+        _currentAnchor = 0;
+        Offsets = BufferOffsets.Zero;
+    }
 }

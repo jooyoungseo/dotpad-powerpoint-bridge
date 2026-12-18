@@ -531,7 +531,12 @@ public partial class SettingsWindow : Window
     private void SetNotesButton(DisplayMode mode)
     {
         NotesButton.Content = T(mode == DisplayMode.Notes ? TextId.NotesButtonToPreviews : TextId.NotesButtonToNotes);
-        AutomationProperties.SetItemStatus(NotesButton, T(mode == DisplayMode.Notes ? TextId.NotesStatusNotes : TextId.NotesStatusPreviews));
+        AutomationProperties.SetItemStatus(NotesButton, T(mode switch
+        {
+            DisplayMode.Notes => TextId.NotesStatusNotes,
+            DisplayMode.CurrentOnly => TextId.NotesStatusCurrentOnly,
+            _ => TextId.NotesStatusPreviews,
+        }));
     }
 
     private void Flush()
@@ -703,12 +708,20 @@ public partial class SettingsWindow : Window
             o.Add(T(TextId.OutNoDevice));
         }
 
-        o.Add(T(s.Mode == DisplayMode.Notes ? TextId.OutModeNotes : TextId.OutModePreviews));
-        if (s.Frame is { } f)
+        o.Add(T(s.Mode switch
         {
-            o.Add(s.Mode == DisplayMode.Notes
-                ? T(TextId.OutPagesNotes, f.Notes.Offset + 1, f.Notes.Count)
-                : T(TextId.OutPagesPreviews, f.Current.Offset + 1, f.Current.Count, f.Upcoming.Offset + 1, f.Upcoming.Count));
+            DisplayMode.Notes => TextId.OutModeNotes,
+            DisplayMode.CurrentOnly => TextId.OutModeCurrentOnly,
+            _ => TextId.OutModePreviews,
+        }));
+        if (s.Frame is { } f && f.Mode == s.Mode)
+        {
+            o.Add(s.Mode switch
+            {
+                DisplayMode.Notes => T(TextId.OutPagesNotes, f.Notes.Offset + 1, f.Notes.Count),
+                DisplayMode.CurrentOnly => T(TextId.OutPagesCurrentOnly, f.Current.Offset + 1, f.Current.Count),
+                _ => T(TextId.OutPagesPreviews, f.Current.Offset + 1, f.Current.Count, f.Upcoming.Offset + 1, f.Upcoming.Count),
+            });
         }
 
         if (!string.IsNullOrEmpty(s.StatusLineText))

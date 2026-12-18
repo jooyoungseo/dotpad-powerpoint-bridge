@@ -141,7 +141,8 @@ ENGLISH
 
 The interface is in English or Korean. It follows the Windows display language; you can change it in the settings window: section 6, Language (Alt+Y).
 
-More: README.html (or README.md). The detailed manual is in Korean: 사용설명서.html.
+Press F2 + F3 together to switch between split view and the current slide alone (8 lines).
+More: README.md and 사용설명서.md (Korean). HTML copies are included when built with Pandoc.
 Requirements: Windows 10/11 x64, Microsoft PowerPoint (desktop), Microsoft Visual C++ 2015-2022 Redistributable (x64).
 Settings and logs: %LOCALAPPDATA%\DotPadPowerPointBridge  (nothing is written to the program folder)
 Licenses: the licenses folder and THIRD-PARTY-NOTICES.md
@@ -154,7 +155,8 @@ Licenses: the licenses folder and THIRD-PARTY-NOTICES.md
 
 화면 언어는 한국어와 영어입니다. 기본은 Windows 표시 언어를 따르며, 설정 창 6번 구역의 "언어 / Language"(Alt+Y)에서 바꿀 수 있습니다.
 
-자세한 내용: 사용설명서.html (또는 사용설명서.md), 지원-범위와-제한.md
+F2와 F3을 함께 눌렀다 떼면 분할 보기와 현재 슬라이드만 보기(8줄)를 전환합니다.
+자세한 내용: 사용설명서.md, 지원-범위와-제한.md (Pandoc으로 빌드한 경우 HTML 설명서도 포함)
 필요 조건: Windows 10/11 x64, Microsoft PowerPoint(데스크톱), Microsoft Visual C++ 2015-2022 재배포 패키지(x64).
 설정과 로그: %LOCALAPPDATA%\DotPadPowerPointBridge  (프로그램 폴더에는 쓰지 않습니다)
 라이선스: licenses 폴더와 THIRD-PARTY-NOTICES.md

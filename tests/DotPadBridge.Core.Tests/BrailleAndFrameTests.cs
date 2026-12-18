@@ -236,6 +236,28 @@ public class FrameComposerTests
     }
 
     [Fact]
+    public void Current_only_uses_all_eight_rows_without_a_divider_or_upcoming_pins()
+    {
+        var current = Rows(9, i => i < 160 ? (byte)0xFF : (byte)0x01);
+        var upcoming = Rows(4, _ => 0xFF);
+        var frame = FrameComposer.Compose(current, upcoming, [], DisplayMode.CurrentOnly, BufferOffsets.Zero);
+        Assert.Equal(new PageInfo(0, 2, 160, 180), frame.Current);
+        for (int y = 0; y < 40; y++)
+        {
+            for (int x = 0; x < 60; x++)
+            {
+                Assert.Equal(y % 5 < 4 && x % 3 < 2, PinAt(frame.Graphic, x, y));
+            }
+        }
+
+        var last = FrameComposer.Compose(current, upcoming, [], DisplayMode.CurrentOnly, new BufferOffsets(9, 1, 0));
+        Assert.Equal(1, last.Current.Offset);
+        Assert.Equal(1, last.Upcoming.Offset); // remembered, but never drawn
+        Assert.True(PinAt(last.Graphic, 57, 0));
+        Assert.All(last.Graphic.Skip(TactileGeometry.HardwareColumns), b => Assert.Equal((byte)0, b));
+    }
+
+    [Fact]
     public void Current_and_upcoming_pages_clamp_independently()
     {
         byte[] current = Rows(12, i => (byte)(i / 100 + 1)); // 3 pages of 100

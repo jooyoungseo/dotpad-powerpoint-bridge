@@ -67,9 +67,10 @@ public static partial class UiText
         [TextId.OutputStatusName] = "현재 출력 상태",
         [TextId.NotesButtonToNotes] = "노트 모드 전환(_N)",
         [TextId.NotesButtonToPreviews] = "미리보기로 돌아가기(_N)",
-        [TextId.NotesHelp] = "DotPad의 왼쪽 패닝+F2+F3+F4와 같습니다. 노트가 없으면 진동하고 미리보기를 유지합니다.",
+        [TextId.NotesHelp] = "DotPad의 왼쪽 패닝+F2+F3+F4와 같습니다. 다시 누르면 선택한 미리보기로 돌아갑니다. 노트가 없으면 진동하고 미리보기를 유지합니다.",
         [TextId.NotesStatusNotes] = "노트 모드",
-        [TextId.NotesStatusPreviews] = "미리보기 모드",
+        [TextId.NotesStatusPreviews] = "분할 미리보기",
+        [TextId.NotesStatusCurrentOnly] = "현재 슬라이드만 보기",
 
         [TextId.ReadingOrderLabel] = "읽기 순서(_I)",
         [TextId.ReadingOrderAuto] = "자동: 제목 먼저, 열 배치를 고려한 순서 (기본)",
@@ -97,8 +98,10 @@ public static partial class UiText
             "F3+F4 함께: 다음 단계(남은 애니메이션 단계를 먼저 보여 준 뒤 다음 슬라이드). " +
             "왼쪽 패닝+F1+F2: 첫 슬라이드로. 오른쪽 패닝+F3+F4: 마지막 슬라이드로(숨긴 슬라이드는 건너뛰고, 그 슬라이드의 애니메이션은 처음 상태에서 시작). " +
             "왼쪽·오른쪽 패닝: 미리보기에서는 현재 슬라이드 버퍼만, 노트 모드에서는 노트 버퍼만 한 쪽씩 이동. " +
-            "F2·F3 단독: 다음 슬라이드 버퍼만 이전·다음 쪽으로 이동(미리보기 모드). F1·F4 단독은 동작하지 않습니다. " +
-            "왼쪽 패닝+F2+F3+F4: 발표자 노트 모드 전환(노트가 없으면 짧게 두 번 진동하고 미리보기 유지). " +
+            "F2+F3 함께: 분할 미리보기(현재 슬라이드 5줄, 다음 슬라이드 2줄)와 현재 슬라이드만 보기(20칸×8줄) 사이를 전환합니다. " +
+            "노트에서 누르면 다른 미리보기로 전환합니다. 다시 전환하거나 기기를 다시 연결할 때까지 슬라이드가 바뀌어도 선택한 방식을 유지합니다. " +
+            "F2·F3 단독: 분할 미리보기에서만 다음 슬라이드의 이전·다음 쪽으로 이동합니다. F1·F4 단독은 동작하지 않습니다. " +
+            "왼쪽 패닝+F2+F3+F4: 발표자 노트를 열거나 선택한 미리보기로 돌아갑니다. 노트가 없으면 짧게 두 번 진동하고 미리보기를 유지합니다. " +
             "왼쪽 패닝+F1+F3+F4: 타이머 시작·일시정지·재개(올라가는 소리는 시작·재개, 내려가는 소리는 일시정지). " +
             "조합키는 모든 키를 뗀 뒤 한 번만 실행되며, 조합에 포함된 단독 키 동작은 먼저 실행되지 않습니다. " +
             "슬라이드가 바뀌면 세 버퍼 위치가 처음으로 돌아가고, 같은 슬라이드의 단계 변화에서는 위치를 유지합니다. " +
@@ -166,8 +169,10 @@ public static partial class UiText
 
         [TextId.OutNoDevice] = "DotPad가 연결되지 않아 출력하지 않습니다.",
         [TextId.OutModeNotes] = "모드: 발표자 노트(20칸×8줄).",
-        [TextId.OutModePreviews] = "모드: 미리보기(현재 슬라이드 5줄, 다음 슬라이드 2줄).",
+        [TextId.OutModePreviews] = "모드: 분할 미리보기(현재 슬라이드 5줄, 다음 슬라이드 2줄).",
+        [TextId.OutModeCurrentOnly] = "모드: 현재 슬라이드만 보기(20칸×8줄).",
         [TextId.OutPagesNotes] = "노트 {0}/{1}쪽.",
+        [TextId.OutPagesCurrentOnly] = "현재 슬라이드 {0}/{1}쪽.",
         [TextId.OutPagesPreviews] = "현재 {0}/{1}쪽, 다음 {2}/{3}쪽.",
         [TextId.OutStatusLine] = "상태줄: {0}.",
         [TextId.OutUnsupported] = "이 슬라이드에는 반영하지 못하는 애니메이션이 있습니다({0}). 아직 나타나지 않은 내용은 미리 보여 주지 않습니다.",

@@ -1,0 +1,94 @@
+name: Portable Windows release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 25
+    outputs:
+      version: ${{ steps.package.outputs.version }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          global-json-file: global.json
+      - name: Build, test and package without desktop PowerPoint
+        id: package
+        shell: pwsh
+        run: |
+          # Set the version in this checkout only. Reruns keep their original number.
+          $props = [xml](Get-Content -Raw Directory.Build.props)
+          $base = [version]$props.Project.PropertyGroup.Version
+          $version = "$($base.Major).$($base.Minor).$env:GITHUB_RUN_NUMBER"
+          $props.Project.PropertyGroup.Version = $version
+          $props.Save((Resolve-Path Directory.Build.props).Path)
+          ./tools/build.ps1 -SkipPowerPointTests
+          $original = "artifacts/DotPadPowerPointBridge-$version-win-x64.zip"
+          $expected = ((Get-Content -Raw "$original.sha256") -split '\s+')[0]
+          $asset = 'DotPadPowerPointBridge-win-x64.zip'
+          New-Item -ItemType Directory dist | Out-Null
+          Move-Item $original "dist/$asset"
+          if ((Get-FileHash "dist/$asset" -Algorithm SHA256).Hash -ne $expected) { throw 'ZIP hash mismatch' }
+          [IO.File]::WriteAllText((Join-Path $PWD "dist/$asset.sha256"), "$expected  $asset`n", [Text.Encoding]::ASCII)
+          "version=$version" >> $env:GITHUB_OUTPUT
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: portable-${{ github.run_id }}
+          path: dist/*
+          overwrite: true
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  release:
+    needs: build
+    # Serialize publication only, without dropping pushes while another upload runs.
+    concurrency:
+      group: portable-windows-publication
+      queue: max
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: portable-${{ github.run_id }}
+      - name: Publish the verified package at this push's commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.build.outputs.version }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          asset=DotPadPowerPointBridge-win-x64.zip
+          sha256sum --check "$asset.sha256"
+          unzip -tq "$asset"
+          tag="v$VERSION"
+          if gh release view "$tag" --json isDraft --jq '.isDraft' > draft; then
+            if [[ $(cat draft) == false ]]; then
+              echo "$tag is already published; leaving it unchanged."
+              exit 0
+            fi
+            # Recover an interrupted upload only for a draft created for this SHA.
+            [[ $(gh release view "$tag" --json targetCommitish --jq .targetCommitish) == "$GITHUB_SHA" ]]
+            gh release upload "$tag" "$asset" "$asset.sha256" --clobber
+          else
+            gh release create "$tag" "$asset" "$asset.sha256" --draft --target "$GITHUB_SHA" \
+              --title "DotPad PowerPoint Bridge $VERSION" \
+              --notes "Download **$asset** (not the source code), extract the entire folder and run **DotPadPowerPointBridge.exe**. No compilation or installer required. Requires Windows x64, desktop PowerPoint, Visual C++ 2015–2022 x64 and a DotPad X. [Instructions](https://github.com/$GH_REPO/blob/$GITHUB_SHA/README.md) · [한국어](https://github.com/$GH_REPO/blob/$GITHUB_SHA/README.ko.md)"
+          fi
+          # An older build finishing late must not replace a newer download.
+          latest=$(gh api "repos/$GH_REPO/releases/latest" --jq .tag_name)
+          promote=false
+          if [[ $(printf '%s\n' "$tag" "$latest" | sort -V | tail -1) == "$tag" ]]; then promote=true; fi
+          gh release edit "$tag" --draft=false --latest="$promote"

@@ -121,6 +121,7 @@ public enum TextId
     NotesHelp,
     NotesStatusNotes,
     NotesStatusPreviews,
+    NotesStatusCurrentOnly,
 
     // ---- 6. reading order and advanced settings
     [AccessKey('I')]
@@ -229,8 +230,10 @@ public enum TextId
     OutNoDevice,
     OutModeNotes,
     OutModePreviews,
+    OutModeCurrentOnly,
     OutPagesNotes,
     OutPagesPreviews,
+    OutPagesCurrentOnly,
     OutStatusLine,
     OutUnsupported,
     AnimTriggers,

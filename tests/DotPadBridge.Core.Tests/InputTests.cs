@@ -20,9 +20,9 @@ public class KeyMappingTests
     }
 
     [Fact]
-    public void Left_panning_F1_F2_is_the_first_slide_and_right_panning_F3_F4_the_last_in_both_modes()
+    public void Left_panning_F1_F2_is_the_first_slide_and_right_panning_F3_F4_the_last_in_all_modes()
     {
-        foreach (DisplayMode mode in new[] { DisplayMode.Previews, DisplayMode.Notes })
+        foreach (DisplayMode mode in Enum.GetValues<DisplayMode>())
         {
             Assert.Equal(BridgeActionKind.FirstSlide, KeyActionMapper.Map(DotPadKeys.PanLeft | DotPadKeys.F1 | DotPadKeys.F2, mode).Kind);
             Assert.Equal(BridgeActionKind.LastSlide, KeyActionMapper.Map(DotPadKeys.PanRight | DotPadKeys.F3 | DotPadKeys.F4, mode).Kind);
@@ -32,7 +32,9 @@ public class KeyMappingTests
     [Theory]
     [InlineData(DotPadKeys.F1)]
     [InlineData(DotPadKeys.F4)]
-    [InlineData(DotPadKeys.F2 | DotPadKeys.F3)]
+    [InlineData(DotPadKeys.F1 | DotPadKeys.F2 | DotPadKeys.F3)]
+    [InlineData(DotPadKeys.F2 | DotPadKeys.F3 | DotPadKeys.F4)]
+    [InlineData(DotPadKeys.PanLeft | DotPadKeys.F2 | DotPadKeys.F3)]
     [InlineData(DotPadKeys.PanLeft | DotPadKeys.PanRight)]
     [InlineData(DotPadKeys.PanLeft | DotPadKeys.F1)]
     [InlineData(DotPadKeys.PanRight | DotPadKeys.F1 | DotPadKeys.F2)]
@@ -44,10 +46,29 @@ public class KeyMappingTests
     }
 
     [Fact]
-    public void F2_and_F3_are_inert_in_notes_mode()
+    public void Only_exact_F2_F3_switches_layout_in_every_mode()
     {
-        Assert.Equal(BridgeActionKind.None, KeyActionMapper.Map(DotPadKeys.F2, DisplayMode.Notes).Kind);
-        Assert.Equal(BridgeActionKind.None, KeyActionMapper.Map(DotPadKeys.F3, DisplayMode.Notes).Kind);
+        foreach (DisplayMode mode in Enum.GetValues<DisplayMode>())
+        {
+            for (int mask = 0; mask < 64; mask++)
+            {
+                var chord = (DotPadKeys)mask;
+                Assert.Equal(chord == (DotPadKeys.F2 | DotPadKeys.F3),
+                    KeyActionMapper.Map(chord, mode).Kind == BridgeActionKind.TogglePreviewLayout);
+            }
+        }
+
+        Assert.Equal(new BridgeAction(BridgeActionKind.Page, BufferRegion.Current, 1),
+            KeyActionMapper.Map(DotPadKeys.PanRight, DisplayMode.CurrentOnly));
+    }
+
+    [Theory]
+    [InlineData(DisplayMode.Notes)]
+    [InlineData(DisplayMode.CurrentOnly)]
+    public void F2_and_F3_alone_are_inert_outside_split_preview(DisplayMode mode)
+    {
+        Assert.Equal(BridgeActionKind.None, KeyActionMapper.Map(DotPadKeys.F2, mode).Kind);
+        Assert.Equal(BridgeActionKind.None, KeyActionMapper.Map(DotPadKeys.F3, mode).Kind);
     }
 
     [Fact]

@@ -19,21 +19,28 @@ public static class TactileGeometry
     public const int TextColumns = 20;
     public const int CurrentRows = 5;
     public const int UpcomingRows = 2;
-    public const int NotesRows = 8;
+    public const int FullRows = 8;
+    public const int NotesRows = FullRows;
     public const int CurrentCapacity = CurrentRows * TextColumns;   // 100
     public const int UpcomingCapacity = UpcomingRows * TextColumns; // 40
-    public const int NotesCapacity = NotesRows * TextColumns;       // 160
+    public const int FullCapacity = FullRows * TextColumns;         // 160
+    public const int NotesCapacity = FullCapacity;
     public const int DividerPinRow = 26;
 
     public static readonly int[] CurrentRowStarts = [0, 5, 10, 15, 20];
     public static readonly int[] UpcomingRowStarts = [28, 33];
-    public static readonly int[] NotesRowStarts = [0, 5, 10, 15, 20, 25, 30, 35];
+    public static readonly int[] FullRowStarts = [0, 5, 10, 15, 20, 25, 30, 35];
+    public static readonly int[] NotesRowStarts = FullRowStarts;
+
+    public static int CurrentPageCapacity(DisplayMode previewMode) =>
+        previewMode == DisplayMode.CurrentOnly ? FullCapacity : CurrentCapacity;
 }
 
 public enum DisplayMode
 {
     Previews,
     Notes,
+    CurrentOnly,
 }
 
 public enum BufferRegion
@@ -92,12 +99,15 @@ public sealed record TactileFrame(byte[] Graphic, PageInfo Current, PageInfo Upc
 /// <summary>Port of jy-a11y core.js makeFrame for pre-formatted rows of 20 cells.</summary>
 public static class FrameComposer
 {
-    public static TactileFrame Compose(byte[] currentRows, byte[] upcomingRows, byte[] notesRows, DisplayMode mode, BufferOffsets offsets)
+    public static TactileFrame Compose(byte[] currentRows, byte[] upcomingRows, byte[] notesRows,
+        DisplayMode mode, BufferOffsets offsets, DisplayMode previewBehindNotes = DisplayMode.Previews)
     {
         Validate(currentRows, nameof(currentRows));
         Validate(upcomingRows, nameof(upcomingRows));
         Validate(notesRows, nameof(notesRows));
-        var current = PageInfo.For(currentRows.Length, offsets.Current, TactileGeometry.CurrentCapacity);
+        // Keep the hidden preview paginated in its selected layout while reading notes.
+        var preview = mode == DisplayMode.Notes ? previewBehindNotes : mode;
+        var current = PageInfo.For(currentRows.Length, offsets.Current, TactileGeometry.CurrentPageCapacity(preview));
         var upcoming = PageInfo.For(upcomingRows.Length, offsets.Upcoming, TactileGeometry.UpcomingCapacity);
         var notes = PageInfo.For(notesRows.Length, offsets.Notes, TactileGeometry.NotesCapacity);
 
@@ -106,6 +116,10 @@ public static class FrameComposer
         if (mode == DisplayMode.Notes)
         {
             Write(graphic, notesRows, notes, TactileGeometry.NotesRowStarts);
+        }
+        else if (mode == DisplayMode.CurrentOnly)
+        {
+            Write(graphic, currentRows, current, TactileGeometry.FullRowStarts);
         }
         else
         {

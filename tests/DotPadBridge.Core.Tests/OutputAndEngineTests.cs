@@ -292,6 +292,100 @@ public class EngineTests
     }
 
     [Fact]
+    public async Task Preview_layout_tracks_the_current_cell_and_keeps_upcoming_timer_and_status_independent()
+    {
+        using var h = new EngineHarness(new BridgeSettings { TimerDuration = "00:01" });
+        await h.Connect();
+        await h.Send(Show(LongSlide(256, 1, "item"), next: LongSlide(257, 2, "next")));
+        await h.Chord(KeyActionMapper.TimerChord);
+        await h.Chord(DotPadKeys.F3);
+        await h.Chord(DotPadKeys.PanRight);
+        var split = h.Status;
+        Assert.Equal(DisplayMode.Previews, split.Mode);
+        Assert.Equal(1, split.Frame!.Current.Offset);
+        Assert.Equal(1, split.Frame.Upcoming.Offset);
+
+        await h.Chord(DotPadKeys.F2 | DotPadKeys.F3);
+        var full = h.Status.Frame!;
+        Assert.Equal(DisplayMode.CurrentOnly, full.Mode);
+        Assert.Equal(160, full.Current.Capacity);
+        Assert.Equal(0, full.Current.Offset); // cell 100 is on the first full page
+        await h.Chord(DotPadKeys.F2);
+        Assert.Same(full, h.Status.Frame);
+        await h.Chord(DotPadKeys.F3);
+        Assert.Same(full, h.Status.Frame);
+        await h.Chord(KeyActionMapper.PreviewLayoutChord);
+        Assert.Equal(split.Frame.Graphic, h.Status.Frame!.Graphic);
+        Assert.Equal(1, h.Status.Frame.Current.Offset); // no rounding drift
+        Assert.Equal(1, h.Status.Frame.Upcoming.Offset);
+
+        await h.Chord(KeyActionMapper.PreviewLayoutChord);
+        await h.Chord(DotPadKeys.PanRight); // full page 2 starts at cell 160
+        Assert.Equal(1, h.Status.Frame!.Current.Offset);
+        await h.Chord(KeyActionMapper.PreviewLayoutChord);
+        Assert.Equal(1, h.Status.Frame!.Current.Offset);
+        await h.Chord(DotPadKeys.F2);
+        Assert.Equal(0, h.Status.Frame!.Upcoming.Offset);
+        await h.Chord(KeyActionMapper.PreviewLayoutChord);
+        Assert.Equal(1, h.Status.Frame!.Current.Offset); // paging upcoming did not move the anchor
+        Assert.Equal(split.Timer, h.Status.Timer);
+        Assert.Equal(split.StatusLineText, h.Status.StatusLineText);
+        Assert.Equal([TimerCue.Start], h.Audio.Cues);
+        Assert.Empty(h.Controller.Commands);
+    }
+
+    [Fact]
+    public async Task Notes_chord_restores_the_selected_layout_but_F2_F3_returns_to_the_other_layout()
+    {
+        using var h = new EngineHarness();
+        await h.Connect();
+        await h.Send(Show(LongSlide(256, 1, "item", P(1, new string('n', 200)))));
+        await h.Chord(KeyActionMapper.NotesChord);
+        await h.Chord(DotPadKeys.PanRight);
+        Assert.Equal(1, h.Status.Frame!.Notes.Offset);
+        await h.Chord(KeyActionMapper.PreviewLayoutChord);
+        Assert.Equal(DisplayMode.CurrentOnly, h.Status.Mode);
+        await h.Chord(DotPadKeys.PanRight);
+        await h.Chord(KeyActionMapper.NotesChord);
+        Assert.Equal(DisplayMode.Notes, h.Status.Mode);
+        Assert.Equal(1, h.Status.Frame!.Notes.Offset);
+        Assert.Equal(160, h.Status.Frame.Current.Capacity);
+        await h.Chord(KeyActionMapper.NotesChord);
+        Assert.Equal(DisplayMode.CurrentOnly, h.Status.Mode);
+        Assert.Equal(1, h.Status.Frame!.Current.Offset);
+        await h.Chord(KeyActionMapper.NotesChord);
+        await h.Chord(KeyActionMapper.PreviewLayoutChord);
+        Assert.Equal(DisplayMode.Previews, h.Status.Mode);
+        Assert.Equal(100, h.Status.Frame!.Current.Capacity);
+        Assert.Equal(1, h.Status.Frame.Current.Offset);
+    }
+
+    [Fact]
+    public async Task Current_only_survives_slide_changes_and_missing_notes_until_reconnect()
+    {
+        using var h = new EngineHarness();
+        await h.Connect();
+        await h.Send(Show(LongSlide(256, 1, "a")));
+        await h.Chord(KeyActionMapper.PreviewLayoutChord);
+        await h.Chord(DotPadKeys.PanRight);
+        Assert.Equal(1, h.Status.Frame!.Current.Offset);
+        await h.Send(Show(LongSlide(257, 2, "b", P(1, "notes")), position: 2));
+        Assert.Equal(DisplayMode.CurrentOnly, h.Status.Mode);
+        Assert.Equal(0, h.Status.Frame!.Current.Offset);
+        await h.Chord(KeyActionMapper.NotesChord);
+        Assert.Equal(DisplayMode.Notes, h.Status.Mode);
+        await h.Send(Show(LongSlide(258, 3, "c"), position: 3));
+        Assert.Equal(DisplayMode.CurrentOnly, h.Status.Mode);
+        await h.Chord(KeyActionMapper.NotesChord);
+        Assert.Equal(DisplayMode.CurrentOnly, h.Status.Mode);
+        h.Engine.PostDeviceLost(1, new UiMessage(TextId.LostDevice));
+        await h.Connect(2);
+        Assert.Equal(DisplayMode.Previews, h.Status.Mode);
+        Assert.Equal(100, h.Status.Frame!.Current.Capacity);
+        Assert.Equal(0, h.Status.Frame.Current.Offset);
+    }
+
+    [Fact]
     public async Task Notes_toggle_without_notes_vibrates_and_keeps_previews()
     {
         using var h = new EngineHarness();
